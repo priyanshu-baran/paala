@@ -1,6 +1,6 @@
 {
   "name": "paala",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Field-level frost warnings for farmers, in Hindi, on AWS",
   "type": "module",
@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.mjs",
     "build": "node scripts/build.mjs",
     "deploy": "npm test && npm run build && sam deploy",
-    "smoke": "node scripts/smoke-fakes.mjs"
+    "smoke": "node scripts/smoke-fakes.mjs",
+    "eval": "node scripts/eval-agent.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.900.0",

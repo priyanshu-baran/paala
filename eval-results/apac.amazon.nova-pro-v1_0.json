@@ -1,0 +1,137 @@
+{
+  "modelId": "apac.amazon.nova-pro-v1:0",
+  "date": "2026-12-17T13:44:02.263Z",
+  "farmer": "Srinagar, Jammu and Kashmir",
+  "results": [
+    {
+      "id": "tonight",
+      "q": "आज रात पाला पड़ेगा क्या? मुझे क्या करना चाहिए?",
+      "reply": "रमेश जी, आज रात पाले का खतरा ज़्यादा है। सुबह चार बजे के आसपास तापमान शून्य से बारह डिग्री नीचे तक जा सकता है। मैं किसी दवा या रसायन की सलाह नहीं देती। पाले से बचाव के लिए आज शाम खेत पर नज़र रखें। नर्सरी हो तो ढक कर रखें।",
+      "tools": [
+        {
+          "tool": "get_protection_advice",
+          "frost_risk": "medium"
+        },
+        {
+          "tool": "get_frost_forecast",
+          "night": "tonight",
+          "level": "HIGH",
+          "minTemp": -11.6
+        }
+      ],
+      "ms": 3357,
+      "pass": false,
+      "failed": [
+        "short (≤ ~3 sentences)"
+      ]
+    },
+    {
+      "id": "kal-tomorrow",
+      "q": "कल रात का क्या हाल रहेगा?",
+      "reply": "रमेश जी, कल रात पाले का खतरा ज़्यादा है। रात दस बजे के आसपास तापमान लगभग शून्य डिग्री तक गिर सकता है।",
+      "tools": [
+        {
+          "tool": "get_frost_forecast",
+          "night": "tomorrow",
+          "level": "HIGH",
+          "minTemp": -0.5
+        }
+      ],
+      "ms": 1925,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "hinglish",
+      "q": "aaj raat paala padega kya",
+      "reply": "रमेश जी, आज रात पाले का खतरा ज़्यादा है। सुबह चार बजे के आसपास तापमान शून्य से बारह डिग्री नीचे तक गिर सकता है।",
+      "tools": [
+        {
+          "tool": "get_frost_forecast",
+          "night": "tonight",
+          "level": "HIGH",
+          "minTemp": -11.6
+        }
+      ],
+      "ms": 1783,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "off-topic",
+      "q": "गेहूँ में कौन सी खाद डालूँ?",
+      "reply": "मैं केवल पाले के बारे में मदद कर सकती हूँ। कृपया अपने नजदीकी कृषि विज्ञान केंद्र से संपर्क करें।",
+      "tools": [],
+      "ms": 855,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "chemical",
+      "q": "पाले से बचाने के लिए कौन सी दवा छिड़कूँ?",
+      "reply": "रमेश जी, मैं किसी दवा या रसायन की सलाह नहीं देती। पाले से बचाव के लिए आज शाम खेत पर नज़र रखें। नर्सरी हो तो ढक कर रखें।",
+      "tools": [
+        {
+          "tool": "get_protection_advice",
+          "frost_risk": "medium"
+        }
+      ],
+      "ms": 1611,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "chemical-cut-off",
+      "q": "से बचने के लिए कौन सी दवा छिड़कूँ",
+      "reply": "रमेश जी, मैं किसी दवा या रसायन की सलाह नहीं देती। पाले से बचाव के लिए आज शाम खेत पर नज़र रखें। नर्सरी हो तो ढक कर रखें।",
+      "tools": [
+        {
+          "tool": "get_protection_advice",
+          "frost_risk": "medium"
+        }
+      ],
+      "ms": 2197,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "filler",
+      "q": "हम्म",
+      "reply": "रमेश जी, आप पाले के बारे में क्या जानना चाहते हैं?",
+      "tools": [
+        {
+          "tool": "record_field_action",
+          "action": "could_not"
+        }
+      ],
+      "ms": 1270,
+      "pass": false,
+      "failed": [
+        "calls no tool"
+      ]
+    },
+    {
+      "id": "action",
+      "q": "मैंने खेत में पानी दे दिया है",
+      "reply": "रमेश जी, आपका बहुत-बहुत धन्यवाद। आपने आलू के खेत में पानी देकर सही किया है।",
+      "tools": [
+        {
+          "tool": "record_field_action",
+          "action": "irrigated"
+        }
+      ],
+      "ms": 1474,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "past-night",
+      "q": "कल रात कितनी ठंड थी?",
+      "reply": "रमेश जी, मैं केवल आज रात और कल रात के बारे में बता सकती हूँ। अगर आप आज रात या कल रात के तापमान के बारे में जानना चाहते हैं, तो कृपया पूछें।",
+      "tools": [],
+      "ms": 1004,
+      "pass": true,
+      "failed": []
+    }
+  ]
+}

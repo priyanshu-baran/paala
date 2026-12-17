@@ -45,6 +45,7 @@ Cost guards: DynamoDB in provisioned mode (always free), Polly audio cached by T
 npm install
 npm test          # frost rule, Hindi speech text
 npm run smoke     # all three functions end to end with fake AWS, Telegram and Bedrock
+npm run eval      # real Bedrock models on 9 Hindi test cases (results in eval-results/)
 ```
 
 ## Deploy

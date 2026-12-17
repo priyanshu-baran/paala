@@ -34,7 +34,7 @@ export const cropKeyboard = {
 export const ackKeyboard = (alertId) => ({
   inline_keyboard: [[
     { text: '✅ सिंचाई कर दी', callback_data: `ack:${alertId}:done` },
-    { text: '❌ नहीं कर पाया', callback_data: `ack:${alertId}:no` },
+    { text: '❌ नहीं हो पाया', callback_data: `ack:${alertId}:no` },
   ]],
 });
 

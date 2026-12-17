@@ -7,6 +7,12 @@ Description: Paala - field-level frost warnings for farmers, in Hindi
 # SSM standard parameters, CloudWatch Logs with 7-day retention.
 # Pay-per-use (tiny, capped per farmer per day): Amazon Polly, Amazon Transcribe, Amazon Bedrock.
 
+Parameters:
+  AgentModelId:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+    Description: Bedrock model or inference profile for the talk-back agent (pick with scripts/eval-agent.mjs)
+
 Globals:
   Function:
     Runtime: nodejs22.x
@@ -60,6 +66,7 @@ Resources:
     Properties:
       CodeUri: dist/bot/
       Timeout: 30
+      MemorySize: 512 # more memory = more CPU = faster cold start for the webhook
       Environment:
         Variables:
           AGENT_FUNCTION: !Ref AgentFunction
@@ -125,7 +132,7 @@ Resources:
         MaximumRetryAttempts: 0 # never answer the same farmer message twice
       Environment:
         Variables:
-          AGENT_MODEL_ID: apac.amazon.nova-lite-v1:0
+          AGENT_MODEL_ID: !Ref AgentModelId
           AGENT_DAILY_LIMIT: '30'
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref FarmersTable }
