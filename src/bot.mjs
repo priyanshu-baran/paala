@@ -110,7 +110,13 @@ async function reportTonight(farmer) {
   if (farmer.lat == null || !farmer.crop) {
     return sendText(farmer.chatId, TEXT.welcome(farmer.name), { reply_markup: locationKeyboard });
   }
-  const a = await assessTonight(farmer.lat, farmer.lon);
+  let a;
+  try {
+    a = await assessTonight(farmer.lat, farmer.lon);
+  } catch (e) {
+    console.error(JSON.stringify({ msg: 'weather_unavailable', chatId: farmer.chatId, error: String(e) }));
+    return sendText(farmer.chatId, tonightText(farmer, { level: 'UNKNOWN' }));
+  }
   console.log(JSON.stringify({ msg: 'on_demand_check', chatId: farmer.chatId, level: a.level, minTemp: a.minTemp }));
   if (!CROPS[farmer.crop]?.sensitive) return sendText(farmer.chatId, TEXT.registered(farmer.name, farmer.crop));
   if (a.level === 'HIGH') {

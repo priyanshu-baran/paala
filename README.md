@@ -11,9 +11,10 @@ Every winter, one frosty night can blacken a potato or mustard field. The fix is
 1. A farmer opens the Telegram bot, shares the field's location (or types the village name) and picks the crop.
 2. Every day at 4 PM IST, AWS EventBridge Scheduler runs a Lambda that fetches the hourly forecast for 10 PM–8 AM at each field from Open-Meteo and applies the frost rule.
 3. If the risk is high, the farmer gets a Hindi alert with the action to take and two buttons: "✅ irrigated" / "❌ couldn't".
-4. At 9 PM a fresh forecast is checked: reminders go to farmers still at high risk who haven't responded.
-5. High-risk alerts arrive as a **Hindi voice note** (Amazon Polly, voice Kajal) with the text as caption. Identical alerts reuse the same Telegram audio, so Polly runs once per unique message.
-6. **Talk back:** the farmer can reply by voice or text ("आज रात पाला पड़ेगा क्या?", "पानी दे दिया"). Amazon Transcribe turns Hindi speech into text, a Strands agent on Amazon Bedrock answers using three tools (field forecast, approved advice, record action), and the reply comes back as a Hindi voice note.
+4. A 4:30 PM catch-up run reaches anyone the 4 PM run missed (alerts are written once per farmer per night, so nobody gets two). If Open-Meteo is down, the forecast automatically comes from MET Norway instead.
+5. At 9 PM a fresh forecast is checked: reminders go to farmers still at high risk who haven't responded.
+6. High-risk alerts arrive as a **Hindi voice note** (Amazon Polly, voice Kajal) with the text as caption. Identical alerts reuse the same Telegram audio, so Polly runs once per unique message.
+7. **Talk back:** the farmer can reply by voice or text ("आज रात पाला पड़ेगा क्या?", "पानी दे दिया"). Amazon Transcribe turns Hindi speech into text, a Strands agent on Amazon Bedrock answers using three tools (field forecast, approved advice, record action), and the reply comes back as a Hindi voice note.
 
 ### Frost rule (v2)
 Hours from 10 PM to 8 AM are checked one by one. A *clear, calm* hour has cloud cover ≤ 30% and wind ≤ 8 km/h.
@@ -55,6 +56,6 @@ npm run deploy    # tests -> esbuild bundles into dist/ -> sam deploy
 Requires SSM parameters `/paala/telegram-token` and `/paala/webhook-secret` (SecureString).
 
 ## Credits
-- Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
+- Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); backup source [MET Norway Locationforecast](https://api.met.no) (CC BY 4.0), used only when Open-Meteo is unavailable
 - Frost advice: India Meteorological Department cold-wave advisory
 - AI tools used while building: Claude (Anthropic)

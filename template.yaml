@@ -114,6 +114,12 @@ Resources:
             ScheduleExpression: cron(0 16 * * ? *)
             ScheduleExpressionTimezone: Asia/Kolkata
             Input: '{"slot":"16"}'
+        CatchUp430pm:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(30 16 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"slot":"16","catchUp":true}'
         Night9pm:
           Type: ScheduleV2
           Properties:

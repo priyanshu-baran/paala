@@ -113,3 +113,23 @@ test('tomorrow night window', () => {
   const w = nightWindow(new Date('2026-12-17T10:30:00Z'), 1);
   assert.deepEqual(w, { nightDate: '2026-12-18', start: '2026-12-18T22:00', end: '2026-12-19T08:00' });
 });
+
+test('MET Norway backup: UTC -> IST, m/s -> km/h, hourly steps only', async () => {
+  const { metNorwayToHours } = await import('../src/lib/forecast.mjs');
+  const step = (time, temp, hourly = true) => ({
+    time,
+    data: {
+      instant: { details: { air_temperature: temp, dew_point_temperature: -3, cloud_area_fraction: 10, wind_speed: 2 } },
+      ...(hourly ? { next_1_hours: {} } : { next_6_hours: {} }),
+    },
+  });
+  const hours = metNorwayToHours({ properties: { timeseries: [
+    step('2026-12-17T17:00:00Z', 4), step('2026-12-17T23:00:00Z', 0.5), step('2026-12-20T00:00:00Z', -9, false),
+  ] } });
+  assert.equal(hours.length, 2);
+  assert.deepEqual(hours[0], { time: '2026-12-17T22:30', temp: 4, dewPoint: -3, cloud: 10, wind: 7.2 });
+  assert.equal(hours[1].time, '2026-12-18T04:30');
+  const a = assessNight(hoursInWindow(hours, { start: '2026-12-17T22:00', end: '2026-12-18T08:00' }));
+  assert.equal(a.level, 'HIGH');
+  assert.equal(a.coldestHour, 4);
+});

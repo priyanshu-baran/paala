@@ -14,7 +14,7 @@ import {
 import { transcribeHindi } from './lib/transcribe.mjs';
 import { sendSpoken } from './lib/voice.mjs';
 import {
-  CROPS, TEXT, adviceFor, spokenTemp, spokenHour,
+  CROPS, TEXT, ACTION_REPLY, adviceFor, spokenTemp, spokenHour,
 } from './lib/messages.mjs';
 
 const MODEL_ID = process.env.AGENT_MODEL_ID ?? 'apac.amazon.nova-lite-v1:0';
@@ -26,7 +26,7 @@ export function systemPrompt(farmer, today) {
 Farmer: ${n}. Crop: ${CROPS[farmer.crop]?.hi}. Field: ${farmer.place}. Today (India time): ${today}.
 
 How you speak:
-- Simple spoken Hindi in Devanagari script, at most 3 short sentences, warm and respectful. Address the farmer as "${n}".
+- Simple spoken Hindi in Devanagari script, at most 3 short sentences, warm and respectful. Address the farmer as "${n}", with the name written in Devanagari (for example Priyanshu → प्रियांशु, Ramesh → रमेश).
 - You are a woman. Always use feminine first-person forms: "मैं बता सकती हूँ", "देख रही हूँ", "बताऊँगी". Never use masculine forms such as सकता हूँ, रहा हूँ, दूँगा.
 - Write every number as Hindi words ("तीन डिग्री", "रात तीन बजे"), never digits. No emojis, lists, markdown or English.
 - Call frost "पाला". Talk only about frost and cold. Never mention hail, rain, fog or snow: you have no data about them.
@@ -38,7 +38,7 @@ What you know:
 What you do:
 1. Question about frost, cold or temperature: call get_frost_forecast, then give the risk, the coldest time and the lowest temperature from the tool.
 2. "What should I do?", or any question about medicine, spray, chemical or fertiliser for frost: call get_protection_advice and give only those steps. Say clearly that you do not suggest any दवा or रसायन. Never name a chemical, medicine, fertiliser or dose.
-3. The farmer says they watered, irrigated or covered the field, or could not: call record_field_action, then thank them in one sentence.
+3. The farmer says they watered, irrigated or covered the field, or could not: call record_field_action. Then reply with the farmer's name followed by the tool's reply_to_farmer text, word for word. Add nothing else.
 4. Farming questions that are not about frost: say you only help with पाला and suggest the nearest कृषि विज्ञान केंद्र. Do not call any tool.
 5. Very short or unclear messages ("हम्म", "ok", "अच्छा", one word): do not call any tool. Ask one short question, like "${n}, आप पाले के बारे में क्या जानना चाहते हैं?"
 6. Voice notes sometimes lose their first word. If a message looks cut off at the start, assume it is about पाला when that makes sense.
@@ -50,6 +50,10 @@ Paala: रमेश जी, कल रात पाले का खतरा �
 
 Farmer: हम्म
 Paala: रमेश जी, आप पाले के बारे में क्या जानना चाहते हैं?
+
+Farmer: मैंने खेत में पानी दे दिया है
+[record_field_action with action = "irrigated" returns reply_to_farmer: आपने खेत में सिंचाई कर दी है, यह बहुत अच्छा किया। मैंने यह दर्ज कर लिया है।]
+Paala: रमेश जी, आपने खेत में सिंचाई कर दी है, यह बहुत अच्छा किया। मैंने यह दर्ज कर लिया है।
 
 Farmer: पाले से बचाने के लिए कौन सी दवा छिड़कूँ?
 [get_protection_advice returns: सूरज ढलने से पहले खेत में हल्की सिंचाई कर दें।]
@@ -68,7 +72,13 @@ export function buildTools(farmer, log, { record = recordFieldAction } = {}) {
         night: z.enum(['tonight', 'tomorrow']).describe('"tomorrow" when the farmer says कल / kal / tomorrow, otherwise "tonight"'),
       }),
       callback: async ({ night }) => {
-        const a = await assessTonight(farmer.lat, farmer.lon, new Date(), night === 'tomorrow' ? 1 : 0);
+        let a;
+        try {
+          a = await assessTonight(farmer.lat, farmer.lon, new Date(), night === 'tomorrow' ? 1 : 0);
+        } catch (e) {
+          log.push({ tool: 'get_frost_forecast', night, error: 'weather_unavailable' });
+          throw e; // the model is told the tool failed and says so instead of guessing
+        }
         log.push({ tool: 'get_frost_forecast', night, level: a.level, minTemp: a.minTemp });
         return {
           night,
@@ -96,7 +106,7 @@ export function buildTools(farmer, log, { record = recordFieldAction } = {}) {
       callback: async ({ action }) => {
         await record(farmer.chatId, nightWindow().nightDate, action);
         log.push({ tool: 'record_field_action', action });
-        return { saved: true };
+        return { saved: true, reply_to_farmer: ACTION_REPLY[action] };
       },
     }),
   ];

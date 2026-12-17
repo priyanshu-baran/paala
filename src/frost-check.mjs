@@ -1,5 +1,7 @@
 // Scheduled frost check. EventBridge Scheduler calls it at 16:00 and 21:00 India time
-// with {"slot":"16"} or {"slot":"21"}. You can also invoke it by hand with {"slot":"16","dryRun":true}.
+// with {"slot":"16"} or {"slot":"21"}, plus a 16:30 catch-up run with {"slot":"16"}: alerts are written
+// only once per farmer per night, so the catch-up reaches only farmers the 16:00 run missed
+// (for example if both weather services were briefly down). You can also invoke it by hand with {"slot":"16","dryRun":true}.
 import { scanFarmers, putAlertOnce, getAlert } from './lib/db.mjs';
 import { assessTonight } from './lib/forecast.mjs';
 import { sendText, ackKeyboard } from './lib/telegram.mjs';
@@ -57,6 +59,7 @@ async function handleFarmer(farmer, a, slot, dryRun) {
     coldestTime: a.coldestTime,
     reasons: a.reasons,
     forecastFetchedAt: a.forecastFetchedAt,
+    forecastSource: a.forecastSource,
     crop: farmer.crop,
     lat: farmer.lat,
     lon: farmer.lon,

@@ -69,7 +69,7 @@ export function hoursInWindow(hours, window) {
 const isFrostFriendly = (h, t = THRESHOLDS) =>
   h.cloud <= t.maxCloudPct && h.wind <= t.maxWindKmh;
 
-const hourOf = (time) => Number(time.slice(11, 13));
+export const hourOf = (time) => Number(time.slice(11, 13));
 
 export function assessNight(hours, t = THRESHOLDS) {
   if (!hours.length) {

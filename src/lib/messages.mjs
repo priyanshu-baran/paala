@@ -153,3 +153,11 @@ export function adviceFor(cropKey, level) {
   if (level === 'MEDIUM') return [ADVICE.WATCH];
   return [];
 }
+
+// Fixed, grammar-checked replies after the farmer reports what they did.
+// The agent says these word for word instead of writing its own thank-you.
+export const ACTION_REPLY = {
+  irrigated: 'आपने खेत में सिंचाई कर दी है, यह बहुत अच्छा किया। मैंने यह दर्ज कर लिया है।',
+  covered: 'आपने पौधों को ढक दिया है, यह बहुत अच्छा किया। मैंने यह दर्ज कर लिया है।',
+  could_not: 'कोई बात नहीं। रात में नर्सरी और छोटे पौधों को पुआल या बोरी से ढक दें, इससे भी काफ़ी बचाव होगा।',
+};
