@@ -9,13 +9,13 @@ export const CROPS = {
   wheat: { hi: 'गेहूँ', sensitive: false },
 };
 
-const ADVICE = {
+export const ADVICE = {
   IRRIGATE: 'सूरज ढलने से पहले खेत में हल्की सिंचाई कर दें।',
   COVER: 'नर्सरी और छोटे पौधों को पुआल, पॉलिथीन या बोरी से ढक दें।',
   WATCH: 'आज शाम खेत पर नज़र रखें। नर्सरी हो तो ढक कर रखें।',
 };
 
-const CROP_ACTIONS = {
+export const CROP_ACTIONS = {
   potato: ['IRRIGATE'],
   mustard: ['IRRIGATE'],
   chana: ['IRRIGATE'],
@@ -90,6 +90,11 @@ export const TEXT = {
   },
   ackDone: 'बहुत बढ़िया! 👏 आपकी फ़सल अब ज़्यादा सुरक्षित है।',
   ackNo: 'कोई बात नहीं। रात में नर्सरी/छोटे पौधों को ढक दें तो भी काफ़ी बचाव होगा।',
+  youSaid: (t) => `🎙️ आपने कहा: "${t}"`,
+  didntHear: 'माफ़ कीजिए, आवाज़ साफ़ सुनाई नहीं दी। एक बार फिर से बोलिए।',
+  voiceTooLong: 'कृपया एक मिनट से छोटा संदेश भेजें।',
+  dailyLimit: 'आज के लिए सवालों की सीमा पूरी हो गई। कल फिर पूछिए। पाले का अलर्ट हमेशा की तरह आता रहेगा।',
+  agentError: 'माफ़ कीजिए, अभी जवाब नहीं दे पाया। थोड़ी देर बाद फिर पूछिए।',
   help: [
     'आप ये भेज सकते हैं:',
     '/aaj - आज रात पाले का हाल',
@@ -97,3 +102,54 @@ export const TEXT = {
     '/jagah - खेत की जगह बदलें',
   ].join('\n'),
 };
+
+// ---------- Spoken Hindi (for Amazon Polly) ----------
+// Numbers are written as Hindi words so the voice never reads them out in English.
+const NUM_HI = ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस',
+  'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस',
+  'इक्कीस', 'बाईस', 'तेईस', 'चौबीस', 'पच्चीस', 'छब्बीस', 'सत्ताईस', 'अट्ठाईस', 'उनतीस', 'तीस',
+  'इकतीस', 'बत्तीस', 'तैंतीस', 'चौंतीस', 'पैंतीस', 'छत्तीस', 'सैंतीस', 'अड़तीस', 'उनतालीस', 'चालीस'];
+
+export const numHi = (n) => NUM_HI[Math.abs(Math.round(n))] ?? String(Math.round(n));
+
+export function spokenTemp(t) {
+  const n = Math.round(t);
+  if (n < 0) return `शून्य से ${numHi(-n)} डिग्री नीचे`;
+  return `${numHi(n)} डिग्री`;
+}
+
+export function spokenHour(hour) {
+  const h12 = hour % 12 || 12;
+  const part = hour >= 4 && hour < 12 ? 'सुबह' : 'रात';
+  return `${part} ${numHi(h12)} बजे`;
+}
+
+// Same for every farmer with the same crop, hour and temperature, so the audio can be cached.
+export function spokenHighAlert(cropKey, a) {
+  const crop = CROPS[cropKey]?.hi ?? 'फ़सल';
+  const actions = (CROP_ACTIONS[cropKey] ?? ['IRRIGATE']).map((k) => ADVICE[k]);
+  return [
+    `नमस्ते। आज रात आपके ${crop} के खेत में पाला पड़ने का खतरा है।`,
+    `${spokenHour(a.coldestHour)} के आसपास तापमान ${spokenTemp(a.minTemp)} तक गिर सकता है।`,
+    ...actions,
+  ].join(' ');
+}
+
+export const alertAudioKey = (cropKey, a) =>
+  `alert|v1|${cropKey}|${a.coldestHour}|${Math.round(a.minTemp)}`;
+
+// Removes things a voice should not read: emojis, markdown, symbols.
+export function cleanForSpeech(text) {
+  return text
+    .replace(/°\s*C/g, ' डिग्री')
+    .replace(/[*_#`>|~]/g, ' ')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function adviceFor(cropKey, level) {
+  if (level === 'HIGH') return (CROP_ACTIONS[cropKey] ?? ['IRRIGATE']).map((k) => ADVICE[k]);
+  if (level === 'MEDIUM') return [ADVICE.WATCH];
+  return [];
+}

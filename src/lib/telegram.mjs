@@ -37,3 +37,36 @@ export const ackKeyboard = (alertId) => ({
     { text: '❌ नहीं कर पाया', callback_data: `ack:${alertId}:no` },
   ]],
 });
+
+export const chatAction = (chatId, action) => tg('sendChatAction', { chat_id: chatId, action });
+
+// Sends an Ogg/Opus voice note. `voice` is either a Buffer (upload) or a Telegram file_id (resend).
+export async function sendVoice(chatId, voice, { caption, reply_markup } = {}) {
+  if (typeof voice === 'string') {
+    return tg('sendVoice', { chat_id: chatId, voice, caption, reply_markup });
+  }
+  const { token } = await getSecrets();
+  const form = new FormData();
+  form.append('chat_id', String(chatId));
+  form.append('voice', new Blob([voice], { type: 'audio/ogg' }), 'paala.ogg');
+  if (caption) form.append('caption', caption);
+  if (reply_markup) form.append('reply_markup', JSON.stringify(reply_markup));
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendVoice`, {
+    method: 'POST', body: form, signal: AbortSignal.timeout(20000),
+  });
+  const data = await res.json();
+  if (!data.ok) console.error(JSON.stringify({ msg: 'telegram_error', method: 'sendVoice', error: data.description }));
+  return data;
+}
+
+// Downloads a file (e.g. a farmer's voice note) from Telegram.
+export async function downloadFile(fileId) {
+  const { token } = await getSecrets();
+  const info = await tg('getFile', { file_id: fileId });
+  if (!info.ok) throw new Error(`getFile failed: ${info.description}`);
+  const res = await fetch(`https://api.telegram.org/file/bot${token}/${info.result.file_path}`, {
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}

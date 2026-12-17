@@ -37,9 +37,10 @@ function addDays(isoDate, days) {
 
 // The night we care about. Before 8 AM it is the night we are in; after 8 AM it is tonight.
 // nightDate = the calendar date on which the night starts (the 10 PM side).
-export function nightWindow(date = new Date()) {
+// offsetDays = 1 gives tomorrow night (used when a farmer asks "kal raat?").
+export function nightWindow(date = new Date(), offsetDays = 0) {
   const { date: today, hour } = istNow(date);
-  const nightDate = hour >= 8 ? today : addDays(today, -1);
+  const nightDate = addDays(hour >= 8 ? today : addDays(today, -1), offsetDays);
   return {
     nightDate,
     start: `${nightDate}T22:00`,

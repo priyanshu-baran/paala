@@ -19,14 +19,14 @@ async function getJson(url) {
 export async function fetchHourly(lat, lon) {
   const url = 'https://api.open-meteo.com/v1/forecast'
     + `?latitude=${lat}&longitude=${lon}&hourly=${HOURLY}`
-    + '&timezone=Asia%2FKolkata&past_days=1&forecast_days=2&wind_speed_unit=kmh';
+    + '&timezone=Asia%2FKolkata&past_days=1&forecast_days=3&wind_speed_unit=kmh';
   const data = await getJson(url);
   return { fetchedAt: new Date().toISOString(), hours: toHours(data.hourly) };
 }
 
 // Forecast + frost rule for one location, for the night returned by nightWindow().
-export async function assessTonight(lat, lon, now = new Date()) {
-  const window = nightWindow(now);
+export async function assessTonight(lat, lon, now = new Date(), offsetDays = 0) {
+  const window = nightWindow(now, offsetDays);
   const { fetchedAt, hours } = await fetchHourly(lat, lon);
   const assessment = assessNight(hoursInWindow(hours, window));
   return { ...assessment, window, forecastFetchedAt: fetchedAt };

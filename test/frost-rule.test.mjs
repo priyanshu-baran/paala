@@ -108,3 +108,8 @@ test('HIGH alert text names crop, time and advice', () => {
   assert.match(msg, /सिंचाई/);
   assert.match(msg, /IMD/);
 });
+
+test('tomorrow night window', () => {
+  const w = nightWindow(new Date('2026-12-17T10:30:00Z'), 1);
+  assert.deepEqual(w, { nightDate: '2026-12-18', start: '2026-12-18T22:00', end: '2026-12-19T08:00' });
+});

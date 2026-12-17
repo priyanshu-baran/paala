@@ -12,6 +12,8 @@ Every winter, one frosty night can blacken a potato or mustard field. The fix is
 2. Every day at 4 PM IST, AWS EventBridge Scheduler runs a Lambda that fetches the hourly forecast for 10 PM–8 AM at each field from Open-Meteo and applies the frost rule.
 3. If the risk is high, the farmer gets a Hindi alert with the action to take and two buttons: "✅ irrigated" / "❌ couldn't".
 4. At 9 PM a fresh forecast is checked: reminders go to farmers still at high risk who haven't responded.
+5. High-risk alerts arrive as a **Hindi voice note** (Amazon Polly, voice Kajal) with the text as caption. Identical alerts reuse the same Telegram audio, so Polly runs once per unique message.
+6. **Talk back:** the farmer can reply by voice or text ("आज रात पाला पड़ेगा क्या?", "पानी दे दिया"). Amazon Transcribe turns Hindi speech into text, a Strands agent on Amazon Bedrock answers using three tools (field forecast, approved advice, record action), and the reply comes back as a Hindi voice note.
 
 ### Frost rule (v2)
 Hours from 10 PM to 8 AM are checked one by one. A *clear, calm* hour has cloud cover ≤ 30% and wind ≤ 8 km/h.
@@ -30,16 +32,24 @@ Advice comes only from a fixed table based on IMD's cold-wave advisory. The soft
 | Farmers, alerts | Amazon DynamoDB (provisioned capacity) |
 | Bot secrets | AWS Systems Manager Parameter Store |
 | Logs | Amazon CloudWatch Logs (7-day retention) |
+| Hindi voice notes | Amazon Polly (neural, Kajal, Ogg/Opus) |
+| Hindi speech → text | Amazon Transcribe streaming (hi-IN) |
+| Talk-back agent | Strands Agents (AWS open source) + Amazon Bedrock (Nova Lite) |
+| Agent hand-off | Lambda async invoke (bot replies to Telegram at once) |
 | Infrastructure as code | AWS SAM |
+
+Cost guards: DynamoDB in provisioned mode (always free), Polly audio cached by Telegram `file_id`, max 30 AI conversations per farmer per day, no retries on the agent.
 
 ## Run the tests
 ```
-npm test
+npm install
+npm test          # frost rule, Hindi speech text
+npm run smoke     # all three functions end to end with fake AWS, Telegram and Bedrock
 ```
 
 ## Deploy
 ```
-sam deploy
+npm run deploy    # tests -> esbuild bundles into dist/ -> sam deploy
 ```
 Requires SSM parameters `/paala/telegram-token` and `/paala/webhook-secret` (SecureString).
 

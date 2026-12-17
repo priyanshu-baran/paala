@@ -4,8 +4,9 @@ import { scanFarmers, putAlertOnce, getAlert } from './lib/db.mjs';
 import { assessTonight } from './lib/forecast.mjs';
 import { sendText, ackKeyboard } from './lib/telegram.mjs';
 import {
-  CROPS, highAlertText, mediumText, reminderText,
+  CROPS, highAlertText, mediumText, reminderText, spokenHighAlert, alertAudioKey,
 } from './lib/messages.mjs';
+import { sendSpoken } from './lib/voice.mjs';
 
 // Fields within roughly 5 km share one forecast call.
 const cellKey = (f) => `${Math.round(f.lat / 0.05) * 0.05},${Math.round(f.lon / 0.05) * 0.05}`;
@@ -64,11 +65,13 @@ async function handleFarmer(farmer, a, slot, dryRun) {
 
   let text;
   let extra = {};
+  let voice = false; // HIGH alerts go out as a Hindi voice note with the text as caption
 
   if (slot === '16') {
     if (a.level === 'HIGH') {
       text = highAlertText(farmer, a);
       extra = { reply_markup: ackKeyboard(alertId) };
+      voice = true;
     } else if (a.level === 'MEDIUM') {
       text = mediumText(farmer, a);
     }
@@ -77,6 +80,7 @@ async function handleFarmer(farmer, a, slot, dryRun) {
     if (earlier?.level !== 'HIGH') {
       text = highAlertText(farmer, a); // became HIGH since 4 PM
       extra = { reply_markup: ackKeyboard(alertId) };
+      voice = true;
     } else if (!earlier.ack) {
       text = reminderText(farmer, a); // still HIGH, no button tapped yet
       extra = { reply_markup: ackKeyboard(`${nightDate}#16`) };
@@ -88,6 +92,15 @@ async function handleFarmer(farmer, a, slot, dryRun) {
   if (dryRun) return false;
   const isNew = await putAlertOnce(record);
   if (!isNew) return false;
-  await sendText(farmer.chatId, text, extra);
+  if (voice) {
+    await sendSpoken(farmer.chatId, {
+      spoken: spokenHighAlert(farmer.crop, a),
+      caption: text,
+      reply_markup: extra.reply_markup,
+      cacheKey: alertAudioKey(farmer.crop, a),
+    });
+  } else {
+    await sendText(farmer.chatId, text, extra);
+  }
   return true;
 }

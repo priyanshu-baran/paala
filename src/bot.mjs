@@ -6,7 +6,22 @@ import {
 } from './lib/telegram.mjs';
 import { getFarmer, putFarmer, setAlertAck } from './lib/db.mjs';
 import { assessTonight, geocode } from './lib/forecast.mjs';
-import { CROPS, TEXT, tonightText } from './lib/messages.mjs';
+import {
+  CROPS, TEXT, tonightText, highAlertText, spokenHighAlert, alertAudioKey,
+} from './lib/messages.mjs';
+import { sendSpoken } from './lib/voice.mjs';
+import { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';
+
+const lambda = new LambdaClient({});
+
+// Hands the message to the agent function and returns at once, so Telegram gets its 200 quickly.
+async function askAgent(payload) {
+  await lambda.send(new InvokeCommand({
+    FunctionName: process.env.AGENT_FUNCTION,
+    InvocationType: 'Event',
+    Payload: Buffer.from(JSON.stringify(payload)),
+  }));
+}
 
 const round4 = (x) => Math.round(x * 1e4) / 1e4;
 
@@ -44,6 +59,14 @@ async function onMessage(msg) {
     return sendText(chatId, TEXT.welcome(farmer.name), { reply_markup: locationKeyboard });
   }
 
+  if (msg.voice) {
+    if (farmer.step !== 'done') {
+      return sendText(chatId, TEXT.welcome(farmer.name), { reply_markup: locationKeyboard });
+    }
+    if (msg.voice.duration > 60) return sendText(chatId, TEXT.voiceTooLong);
+    return askAgent({ chatId, voiceFileId: msg.voice.file_id });
+  }
+
   if (msg.location) {
     return saveLocation(farmer, msg.location.latitude, msg.location.longitude, null);
   }
@@ -61,7 +84,8 @@ async function onMessage(msg) {
     return saveLocation(farmer, hit.lat, hit.lon, hit.place);
   }
 
-  // Day 2: free text and voice notes go to the AI agent here.
+  // Any other text from a registered farmer goes to the AI agent.
+  if (farmer.step === 'done' && text && !text.startsWith('/')) return askAgent({ chatId, text });
   return sendText(chatId, TEXT.help);
 }
 
@@ -89,6 +113,13 @@ async function reportTonight(farmer) {
   const a = await assessTonight(farmer.lat, farmer.lon);
   console.log(JSON.stringify({ msg: 'on_demand_check', chatId: farmer.chatId, level: a.level, minTemp: a.minTemp }));
   if (!CROPS[farmer.crop]?.sensitive) return sendText(farmer.chatId, TEXT.registered(farmer.name, farmer.crop));
+  if (a.level === 'HIGH') {
+    return sendSpoken(farmer.chatId, {
+      spoken: spokenHighAlert(farmer.crop, a),
+      caption: highAlertText(farmer, a),
+      cacheKey: alertAudioKey(farmer.crop, a),
+    });
+  }
   return sendText(farmer.chatId, tonightText(farmer, a));
 }
 

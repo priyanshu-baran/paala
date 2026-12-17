@@ -1,4 +1,6 @@
 node_modules/
 .aws-sam/
+dist/
 *.mp3
+*.ogg
 .env

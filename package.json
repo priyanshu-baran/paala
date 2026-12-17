@@ -1,11 +1,27 @@
 {
   "name": "paala",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Field-level frost warnings for farmers, in Hindi, on AWS",
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "deploy": "npm test && npm run build && sam deploy",
+    "smoke": "node scripts/smoke-fakes.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.900.0",
+    "@aws-sdk/client-lambda": "^3.900.0",
+    "@aws-sdk/client-polly": "^3.900.0",
+    "@aws-sdk/client-ssm": "^3.900.0",
+    "@aws-sdk/client-transcribe-streaming": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.900.0",
+    "@strands-agents/sdk": "^1.29.0",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   },
   "license": "MIT"
 }
