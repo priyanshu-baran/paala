@@ -1,0 +1,109 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Paala - field-level frost warnings for farmers, in Hindi
+
+# Everything here stays inside AWS's always-free limits:
+# Lambda (1M requests/month), DynamoDB provisioned 25 RCU/WCU, EventBridge Scheduler (14M/month),
+# SSM standard parameters, CloudWatch Logs with 7-day retention.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 256
+    CodeUri: src/
+    Environment:
+      Variables:
+        FARMERS_TABLE: !Ref FarmersTable
+        ALERTS_TABLE: !Ref AlertsTable
+        TOKEN_PARAM: /paala/telegram-token
+        SECRET_PARAM: /paala/webhook-secret
+
+Resources:
+  FarmersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED # on-demand is NOT in the free tier
+      ProvisionedThroughput: { ReadCapacityUnits: 5, WriteCapacityUnits: 5 }
+      AttributeDefinitions:
+        - { AttributeName: chatId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: chatId, KeyType: HASH }
+
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput: { ReadCapacityUnits: 5, WriteCapacityUnits: 5 }
+      AttributeDefinitions:
+        - { AttributeName: chatId, AttributeType: S }
+        - { AttributeName: alertId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: chatId, KeyType: HASH }
+        - { AttributeName: alertId, KeyType: RANGE }
+
+  BotFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: bot.handler
+      Timeout: 30
+      FunctionUrlConfig:
+        AuthType: NONE # Telegram can't sign requests; we check its secret header instead
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref FarmersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref AlertsTable }
+        - SSMParameterReadPolicy: { ParameterName: paala/* }
+        - Statement:
+            - Effect: Allow
+              Action: kms:Decrypt
+              Resource: '*'
+              Condition:
+                StringEquals: { 'kms:ViaService': !Sub 'ssm.${AWS::Region}.amazonaws.com' }
+
+  FrostCheckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: frost-check.handler
+      Timeout: 120
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref FarmersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref AlertsTable }
+        - SSMParameterReadPolicy: { ParameterName: paala/* }
+        - Statement:
+            - Effect: Allow
+              Action: kms:Decrypt
+              Resource: '*'
+              Condition:
+                StringEquals: { 'kms:ViaService': !Sub 'ssm.${AWS::Region}.amazonaws.com' }
+      Events:
+        Evening4pm:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 16 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"slot":"16"}'
+        Night9pm:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 21 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"slot":"21"}'
+
+  BotLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${BotFunction}
+      RetentionInDays: 7
+
+  FrostCheckLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${FrostCheckFunction}
+      RetentionInDays: 7
+
+Outputs:
+  BotUrl:
+    Description: Telegram webhook URL
+    Value: !GetAtt BotFunctionUrl.FunctionUrl
+  FrostCheckFunctionName:
+    Value: !Ref FrostCheckFunction

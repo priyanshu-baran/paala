@@ -1,0 +1,93 @@
+// Scheduled frost check. EventBridge Scheduler calls it at 16:00 and 21:00 India time
+// with {"slot":"16"} or {"slot":"21"}. You can also invoke it by hand with {"slot":"16","dryRun":true}.
+import { scanFarmers, putAlertOnce, getAlert } from './lib/db.mjs';
+import { assessTonight } from './lib/forecast.mjs';
+import { sendText, ackKeyboard } from './lib/telegram.mjs';
+import {
+  CROPS, highAlertText, mediumText, reminderText,
+} from './lib/messages.mjs';
+
+// Fields within roughly 5 km share one forecast call.
+const cellKey = (f) => `${Math.round(f.lat / 0.05) * 0.05},${Math.round(f.lon / 0.05) * 0.05}`;
+
+export const handler = async (event = {}) => {
+  const slot = event.slot ?? '16';
+  const dryRun = Boolean(event.dryRun);
+  const farmers = (await scanFarmers()).filter(
+    (f) => f.step === 'done' && CROPS[f.crop]?.sensitive && f.lat != null,
+  );
+
+  const cells = new Map();
+  for (const f of farmers) {
+    const key = cellKey(f);
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(f);
+  }
+
+  const summary = { slot, dryRun, farmers: farmers.length, cells: cells.size, sent: 0, levels: {} };
+
+  for (const group of cells.values()) {
+    let a;
+    try {
+      a = await assessTonight(group[0].lat, group[0].lon);
+    } catch (e) {
+      console.error(JSON.stringify({ msg: 'forecast_failed', cell: cellKey(group[0]), error: String(e) }));
+      continue;
+    }
+    for (const farmer of group) {
+      summary.levels[a.level] = (summary.levels[a.level] ?? 0) + 1;
+      const sent = await handleFarmer(farmer, a, slot, dryRun);
+      if (sent) summary.sent += 1;
+    }
+  }
+
+  console.log(JSON.stringify({ msg: 'frost_check_done', ...summary }));
+  return summary;
+};
+
+async function handleFarmer(farmer, a, slot, dryRun) {
+  const nightDate = a.window.nightDate;
+  const alertId = `${nightDate}#${slot}`;
+  const record = {
+    chatId: farmer.chatId,
+    alertId,
+    level: a.level,
+    minTemp: a.minTemp,
+    coldestTime: a.coldestTime,
+    reasons: a.reasons,
+    forecastFetchedAt: a.forecastFetchedAt,
+    crop: farmer.crop,
+    lat: farmer.lat,
+    lon: farmer.lon,
+    sentAt: new Date().toISOString(),
+  };
+
+  let text;
+  let extra = {};
+
+  if (slot === '16') {
+    if (a.level === 'HIGH') {
+      text = highAlertText(farmer, a);
+      extra = { reply_markup: ackKeyboard(alertId) };
+    } else if (a.level === 'MEDIUM') {
+      text = mediumText(farmer, a);
+    }
+  } else if (slot === '21' && a.level === 'HIGH') {
+    const earlier = await getAlert(farmer.chatId, `${nightDate}#16`);
+    if (earlier?.level !== 'HIGH') {
+      text = highAlertText(farmer, a); // became HIGH since 4 PM
+      extra = { reply_markup: ackKeyboard(alertId) };
+    } else if (!earlier.ack) {
+      text = reminderText(farmer, a); // still HIGH, no button tapped yet
+      extra = { reply_markup: ackKeyboard(`${nightDate}#16`) };
+    }
+  }
+
+  if (!text) return false;
+  console.log(JSON.stringify({ msg: 'alert', chatId: farmer.chatId, alertId, level: a.level, dryRun }));
+  if (dryRun) return false;
+  const isNew = await putAlertOnce(record);
+  if (!isNew) return false;
+  await sendText(farmer.chatId, text, extra);
+  return true;
+}
