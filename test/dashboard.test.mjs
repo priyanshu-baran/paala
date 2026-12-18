@@ -91,4 +91,7 @@ test('calibration: raising thresholds catches more reported nights and costs mor
   assert.equal(out[0].reportedNightsAlertedOrWatched, 1);
   assert.equal(out[1].reportedNightsAlerted, 1);
   assert.equal(out[1].alertsPerPlace, 1);
+  assert.deepEqual(out[0].anchorPreds, ['MEDIUM']);
+  assert.deepEqual(out[1].anchorPreds, ['HIGH']);
+  assert.equal(out[1].cells.x, 'H');
 });

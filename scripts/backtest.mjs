@@ -144,6 +144,7 @@ export function calibrate(fcByStation, cells, anchors, offsets = [0, 1, 2, 3]) {
     const highN = all.filter((c) => c.pred === 'HIGH').length;
     const watchN = all.filter((c) => c.pred === 'MEDIUM').length;
     const anchorPreds = anchors.map((a) => shifted[a.station].find((c) => c.night === a.night)?.pred);
+    const score = scoreCells(shifted);
     return {
       offset,
       reportedNightsAlerted: anchorPreds.filter((p) => p === 'HIGH').length,
@@ -151,7 +152,11 @@ export function calibrate(fcByStation, cells, anchors, offsets = [0, 1, 2, 3]) {
       reportedNights: anchors.length,
       alertsPerPlace: Math.round((highN / stations.length) * 10) / 10,
       watchPerPlace: Math.round((watchN / stations.length) * 10) / 10,
-      ...(({ pod, far }) => ({ pod, far }))(scoreCells(shifted)),
+      pod: score.pod, far: score.far, hits: score.hits, misses: score.misses, falseAlarms: score.falseAlarms,
+      // What Paala would have done on each reported night, and every night (one letter per night: H/M/L/U),
+      // so the dashboard can show results for whichever setting is in use.
+      anchorPreds,
+      cells: Object.fromEntries(stations.map((id) => [id, shifted[id].map((c) => c.pred[0]).join('')])),
     };
   });
 }

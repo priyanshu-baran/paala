@@ -345,7 +345,7 @@
         </article>
         <article class="panel" style="margin-bottom:22px">
           <header>
-            <div><h2>The whole season, night by night</h2><p class="sub">Colour shows Paala's risk from the forecast made a day earlier. A dot means frost conditions really happened (same rule, applied to what the weather actually did).</p></div>
+            <div><h2>The whole season, night by night</h2><p class="sub">Each square is one night at one place. Colour shows what Paala would have sent, using the forecast made a day earlier and the setting in use now. A dot means frost conditions really happened, judged by the original rule on what the weather actually did.</p></div>
             <div class="maplegend" id="heatLegend"></div>
           </header>
           <div class="scores" id="btScores"></div>
@@ -803,6 +803,7 @@
 
   // ======================= LAST WINTER =======================
   let bt = null;
+  const activeCal = () => bt?.calibration?.offsets?.find((o) => o.offset === (bt.activeOffset ?? 0));
   async function loadWinter() {
     if (!bt) bt = await api('/api/backtest');
     drawWinter();
@@ -813,12 +814,18 @@
     $('btMissing').hidden = true; $('btBody').hidden = false;
     $('btMethod').textContent = `We replayed last winter, ${dayMonth(bt.period.start)} to ${dayMonth(bt.period.end)}, at ${bt.stations.length} places in Punjab, Haryana, Rajasthan and Uttar Pradesh. `
       + `For every night we took ${bt.method.forecastLabel.replace(/^the /, 'the ')}. `
-      + `Paala's frost rule ran on it exactly as the 4 PM check would. We then compared the result with frost nights reported in the news, and with ${bt.method.truthLabel}.`;
+      + `Paala's frost rule ran on it exactly as the 4 PM check would. We then compared the result with frost nights reported in the news, and with ${bt.method.truthLabel}.`
+      + (activeCal() && activeCal().offset ? ` Results on this page use the setting Paala runs with now (thresholds raised by ${activeCal().offset}°C, explained below), with the original rule shown for comparison.` : '');
 
     // reported nights, grouped by night
     const byNight = new Map();
     for (const a of bt.anchors) { if (!byNight.has(a.night)) byNight.set(a.night, []); byNight.get(a.night).push(a); }
     const verdict = (p) => (p === 'HIGH' ? ['Voice alert at 4 PM', '--high'] : p === 'MEDIUM' ? ['Watch message', '--medium'] : ['Missed', '--none']);
+    // Prediction under the setting in use (falls back to the original rule for older results files).
+    const predNow = (a) => {
+      const cal = activeCal(); if (!cal?.anchorPreds) return a.pred;
+      const i = bt.anchors.indexOf(a); return cal.anchorPreds[i] ?? a.pred;
+    };
     $('btNights').replaceChildren(...[...byNight.entries()].map(([night, list]) => {
       const next = new Date(`${night}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
       return el('article', { class: 'panel night' },
@@ -827,12 +834,15 @@
         el('div', { class: 'cmp' },
           ...['Place', 'Thermometer said', "Paala's forecast a day earlier", 'What Paala would have done'].map((t) => el('div', { class: 'head', text: t })),
           ...list.flatMap((a) => {
-            const [v, c] = verdict(a.pred);
+            const now = predNow(a); const [v, c] = verdict(now);
+            const changed = now !== a.pred;
             return [
               el('div', { class: 'place', text: a.place }),
               el('div', { class: 'deg' }, a.reportedMin != null ? temp(a.reportedMin) : '—', el('small', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', text: a.source }))),
-              el('div', { class: 'deg' }, temp(a.predMin), el('small', {}, riskLabel(a.pred))),
-              el('div', {}, el('span', { class: 'pill' }, el('i', { style: `background:${cssv(c)}` }), el('span', { text: v }))),
+              el('div', { class: 'deg' }, temp(a.predMin), el('small', {}, riskLabel(now))),
+              el('div', {},
+                el('span', { class: 'pill' }, el('i', { style: `background:${cssv(c)}` }), el('span', { text: v })),
+                changed ? el('div', { style: 'font-size:13px;color:var(--ink-3);margin-top:6px', text: `Original rule: ${verdict(a.pred)[0].toLowerCase()}` }) : null),
             ];
           })));
     }));
@@ -854,7 +864,9 @@
     }
 
     // whole season
-    const o = bt.metrics.overall; const pc = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+    const ac = activeCal();
+    const o = ac?.hits != null ? { total: bt.metrics.overall.total, hits: ac.hits, misses: ac.misses, falseAlarms: ac.falseAlarms, pod: ac.pod, far: ac.far, alertsPerStation: ac.alertsPerPlace } : bt.metrics.overall;
+    const pc = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
     const fig = (big, label) => el('div', { class: 'fig' }, el('b', { text: big }), el('span', { text: label }));
     $('btScores').replaceChildren(
       fig(String(o.total), 'place-nights replayed'),
@@ -879,9 +891,11 @@
       svg.append(sv('text', { x: left - 10, y: top + r * (c + gap) + c - 2, 'text-anchor': 'end' }, s.name));
       bt.cells[s.id].forEach((cell, i) => {
         const x = left + i * (c + gap); const y = top + r * (c + gap);
-        const fill = cell.pred === 'HIGH' ? cssv('--high') : cell.pred === 'MEDIUM' ? cssv('--medium') : cssv('--rule-soft');
+        const letter = activeCal()?.cells?.[s.id]?.[i];
+        const pred = letter ? { H: 'HIGH', M: 'MEDIUM', L: 'LOW', U: 'UNKNOWN' }[letter] : cell.pred;
+        const fill = pred === 'HIGH' ? cssv('--high') : pred === 'MEDIUM' ? cssv('--medium') : cssv('--rule-soft');
         const rect = sv('rect', { class: 'cell', x, y, width: c, height: c, rx: 3, fill });
-        hoverable(rect, `${s.name}, night of ${dayMonth(cell.night)}`, [["Paala's forecast", `${RISK[cell.pred]?.word ?? '—'}, low ${temp(cell.predMin)}`], ['What happened', `${RISK[cell.obs]?.word ?? '—'}, low ${temp(cell.obsMin)}`]]);
+        hoverable(rect, `${s.name}, night of ${dayMonth(cell.night)}`, [["Paala's forecast", `${RISK[pred]?.word ?? '—'}, low ${temp(cell.predMin)}`], ['What happened', `${RISK[cell.obs]?.word ?? '—'}, low ${temp(cell.obsMin)}`]]);
         svg.append(rect);
         if (cell.obs === 'HIGH') svg.append(sv('circle', { cx: x + c / 2, cy: y + c / 2, r: 3, fill: cssv('--ink'), 'pointer-events': 'none' }));
       });
