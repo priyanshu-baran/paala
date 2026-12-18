@@ -27,7 +27,7 @@ export const handler = async (event = {}) => {
     cells.get(key).push(f);
   }
 
-  const summary = { slot, dryRun, farmers: farmers.length, cells: cells.size, sent: 0, levels: {} };
+  const summary = { slot, dryRun, farmers: farmers.length, cells: cells.size, sent: 0, demoRecorded: 0, levels: {} };
 
   for (const group of cells.values()) {
     let a;
@@ -39,8 +39,9 @@ export const handler = async (event = {}) => {
     }
     for (const farmer of group) {
       summary.levels[a.level] = (summary.levels[a.level] ?? 0) + 1;
-      const sent = await handleFarmer(farmer, a, slot, dryRun);
-      if (sent) summary.sent += 1;
+      const result = await handleFarmer(farmer, a, slot, dryRun);
+      if (result === 'demo') summary.demoRecorded += 1;
+      else if (result) summary.sent += 1;
     }
   }
 
@@ -91,10 +92,12 @@ async function handleFarmer(farmer, a, slot, dryRun) {
   }
 
   if (!text) return false;
-  console.log(JSON.stringify({ msg: 'alert', chatId: farmer.chatId, alertId, level: a.level, dryRun }));
+  const demo = String(farmer.chatId).startsWith('demo-');
+  console.log(JSON.stringify({ msg: 'alert', chatId: farmer.chatId, alertId, level: a.level, dryRun, demo }));
   if (dryRun) return false;
-  const isNew = await putAlertOnce(record);
+  const isNew = await putAlertOnce({ ...record, ...(demo ? { demo: true } : {}) });
   if (!isNew) return false;
+  if (demo) return 'demo'; // recorded for the dashboard, never messaged
   if (voice) {
     await sendSpoken(farmer.chatId, {
       spoken: spokenHighAlert(farmer.crop, a),

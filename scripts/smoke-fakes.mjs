@@ -12,6 +12,7 @@ import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
 Object.assign(process.env, {
   FARMERS_TABLE: 'F', ALERTS_TABLE: 'A', AUDIO_TABLE: 'C', AWS_REGION: 'ap-south-1',
   TOKEN_PARAM: '/paala/telegram-token', SECRET_PARAM: '/paala/webhook-secret', AGENT_FUNCTION: 'agent',
+  DASHBOARD_PASSWORD_PARAM: '/paala/dashboard-password',
 });
 
 // ---- fake DynamoDB + SSM ----
@@ -39,8 +40,9 @@ DynamoDBDocumentClient.prototype.send = async function (cmd) {
   }
   throw new Error(`unmocked ${n}`);
 };
-SSMClient.prototype.send = async () => ({ Parameters: [
-  { Name: '/paala/telegram-token', Value: 'TOKEN' }, { Name: '/paala/webhook-secret', Value: 'SECRET' }] });
+SSMClient.prototype.send = async (cmd) => (cmd.constructor.name === 'GetParameterCommand'
+  ? { Parameter: { Value: 'officer-pw' } }
+  : { Parameters: [{ Name: '/paala/telegram-token', Value: 'TOKEN' }, { Name: '/paala/webhook-secret', Value: 'SECRET' }] });
 
 // ---- fake Polly, Transcribe, Lambda ----
 let pollyCalls = 0;
@@ -157,6 +159,36 @@ tables.F.get('42').agentCount = 30;
 const before = sent.length;
 await agent({ chatId: '42', text: 'kal?' });
 assert.match(sent.at(-1).text, /सीमा/); assert.equal(sent.length, before + 1);
+
+// 7. Demo farmers: alert recorded for the dashboard, never messaged
+tables.F.set('demo-01', { chatId: 'demo-01', name: 'रमेश', crop: 'mustard', place: 'Hisar', lat: 29.15, lon: 75.72, step: 'done', demo: true });
+const sentBefore = sent.length;
+const r16demo = await frost({ slot: '16' });
+assert.equal(r16demo.demoRecorded, 1);
+assert.ok(tables.A.has('demo-01|' + [...tables.A.values()].find((a) => a.chatId === 'demo-01').alertId));
+assert.ok(!sent.slice(sentBefore).some((m) => m.chat_id === 'demo-01'), 'demo farmers are never messaged');
+
+// 8. Dashboard: page, login, overview, backtest
+const { handler: dash } = await import('../src/dashboard.mjs');
+const req = (method, rawPath, { body, cookies } = {}) => dash({ rawPath, requestContext: { http: { method } }, body, cookies });
+const page = await req('GET', '/');
+assert.equal(page.statusCode, 200); assert.match(page.body, /Frost desk/);
+assert.equal((await req('GET', '/api/overview')).statusCode, 401);
+assert.equal((await req('POST', '/api/login', { body: JSON.stringify({ password: 'nope' }) })).statusCode, 401);
+const login = await req('POST', '/api/login', { body: JSON.stringify({ password: 'officer-pw' }) });
+assert.equal(login.statusCode, 200);
+const cookie = login.cookies[0].split(';')[0];
+assert.match(login.cookies[0], /HttpOnly; Secure; SameSite=Strict/);
+const ov = await req('GET', '/api/overview', { cookies: [cookie] });
+assert.equal(ov.statusCode, 200);
+const overview = JSON.parse(ov.body);
+assert.equal(overview.stats.fields, 2); assert.equal(overview.stats.demoFields, 1);
+assert.ok(!ov.body.includes('"42"'), 'raw chat ids are not exposed');
+const me = overview.fields.find((f) => !f.demo);
+assert.equal(me.action, 'irrigated'); assert.equal(me.actionVia, 'agent');
+assert.equal((await req('GET', '/api/overview', { cookies: ['paala_session=forged'] })).statusCode, 401);
+assert.deepEqual(JSON.parse((await req('GET', '/api/backtest', { cookies: [cookie] })).body), { missing: true });
+console.log(`dashboard: ${overview.stats.fields} fields, ${overview.stats.alerted} alerted, ${overview.stats.acted} acted`);
 
 console.log('\nALL SMOKE CHECKS PASSED');
 console.log(`Polly calls: ${pollyCalls}, Bedrock calls: ${bedrockInputs.length}, Telegram calls: ${sent.length}`);

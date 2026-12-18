@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paala · Frost desk</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root {
+    --surface-0: #f6f5f2;
+    --surface-1: #ffffff;
+    --border: #e4e2dc;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #ecebe7;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --critical: #dc3c3d;
+    --warning: #fbb315;
+    --good: #0aac23;
+    --unknown: #9c9c9c;
+    --accent: #1f5f3a;
+    --chip: #f0efea;
+    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-0: #111111;
+      --surface-1: #191919;
+      --border: #2c2c2c;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #262626;
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --accent: #7fd19d;
+      --chip: #242424;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface-0); color: var(--text-primary);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 14px 24px; background: var(--surface-1); border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand b { font-size: 20px; letter-spacing: -.01em; }
+  .brand b span { color: var(--accent); }
+  .brand small { color: var(--text-secondary); }
+  .night { color: var(--text-secondary); margin-left: auto; text-align: right; }
+  .night strong { color: var(--text-primary); }
+  button, .chipbtn {
+    font: inherit; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+    border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  }
+  button:hover, .chipbtn:hover { border-color: var(--text-secondary); }
+  button:focus-visible, .chipbtn:focus-visible, .tab:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+  .tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 14px; background: none; color: var(--text-secondary); }
+  .tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+  main { padding: 20px 24px 48px; max-width: 1400px; margin: 0 auto; }
+  .banner {
+    display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; margin-bottom: 16px;
+    background: var(--surface-1); border: 1px dashed var(--border); border-radius: 10px; color: var(--text-secondary);
+  }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tile .label { color: var(--text-secondary); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .tile .value { font-size: 30px; font-weight: 650; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--text-secondary); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .card h2 { font-size: 15px; margin: 0; padding: 14px 16px 4px; }
+  .card .hint { color: var(--text-secondary); font-size: 12px; padding: 0 16px 10px; margin: 0; }
+  .card .body { padding: 0 16px 16px; }
+  #map { height: 420px; border-top: 1px solid var(--border); }
+  .legend-row { display: flex; gap: 14px; flex-wrap: wrap; padding: 0 16px 10px; color: var(--text-secondary); font-size: 12px; }
+  .legend-row span { display: inline-flex; align-items: center; gap: 5px; }
+  .attn { list-style: none; margin: 0; padding: 0 8px 8px; max-height: 420px; overflow: auto; }
+  .attn li { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
+  .attn li:hover { background: var(--chip); }
+  .attn .who { font-weight: 600; }
+  .attn .meta { color: var(--text-secondary); font-size: 12px; }
+  .pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--text-secondary); white-space: nowrap; }
+  .pill.ok { color: var(--text-primary); }
+  .demo-tag { font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); color: var(--text-secondary); margin-left: 6px; vertical-align: 1px; }
+  .filters { display: flex; gap: 6px; padding: 0 16px 10px; flex-wrap: wrap; }
+  .chipbtn { padding: 4px 10px; font-size: 13px; border-radius: 999px; }
+  .chipbtn[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  .tablewrap { overflow: auto; max-height: 520px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--grid); white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface-1); color: var(--text-secondary); font-weight: 600; font-size: 12px; z-index: 1; }
+  td.num, th.num { text-align: right; }
+  .risk { display: inline-flex; align-items: center; gap: 6px; }
+  .muted { color: var(--text-secondary); }
+  .chart { position: relative; }
+  .chart svg text { fill: var(--text-secondary); font-size: 11px; }
+  .chart .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 4px; }
+  .chart .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  #tip {
+    position: fixed; pointer-events: none; z-index: 1000; display: none; max-width: 280px;
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 12px;
+  }
+  #tip b { font-size: 14px; }
+  #tip .row { display: flex; justify-content: space-between; gap: 12px; }
+  .login { max-width: 360px; margin: 12vh auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 28px; box-shadow: var(--shadow); }
+  .login h1 { margin: 0 0 4px; font-size: 22px; }
+  .login p { color: var(--text-secondary); margin: 0 0 18px; }
+  .login input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); margin-bottom: 12px; }
+  .login button { width: 100%; background: var(--accent); color: #fff; border-color: var(--accent); padding: 10px; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .login button { color: #111; } }
+  .error { color: var(--critical); min-height: 20px; font-size: 13px; }
+  .heat { overflow-x: auto; padding-bottom: 6px; }
+  .heat svg text { fill: var(--text-secondary); font-size: 11px; }
+  a { color: var(--series-1); }
+  .heat svg rect.cell:hover { stroke: var(--text-primary); stroke-width: 1.5; }
+  .method { color: var(--text-secondary); font-size: 13px; padding: 0 16px 14px; margin: 0; max-width: 900px; }
+  [hidden] { display: none !important; }
+  .leaflet-container { background: var(--surface-0); font: inherit; }
+  .leaflet-popup-content { font: 13px/1.4 system-ui, sans-serif; }
+  .mapkey { background: var(--surface-1); color: var(--text-primary); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<section id="login" class="login" hidden>
+  <h1><span style="color:var(--accent)">पाला</span> · Paala</h1>
+  <p>Frost desk for agriculture officers. Sign in to see tonight's fields.</p>
+  <form id="loginForm">
+    <label for="pw" class="muted" style="font-size:12px">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="error" id="loginError" aria-live="polite"></div>
+    <button type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><b><span>पाला</span> Paala</b><small>Frost desk · officer view</small></div>
+    <div class="night" id="nightLabel"></div>
+    <button id="refresh" title="Reload data">Refresh</button>
+    <button id="logout">Log out</button>
+  </header>
+  <nav role="tablist">
+    <button class="tab" role="tab" id="tab-tonight" aria-selected="true" aria-controls="tonight">Tonight</button>
+    <button class="tab" role="tab" id="tab-backtest" aria-selected="false" aria-controls="backtest">Backtest: last winter</button>
+  </nav>
+
+  <main>
+    <section id="tonight" role="tabpanel" aria-labelledby="tab-tonight">
+      <div class="banner" id="demoBanner" hidden></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Fields and tonight's frost risk</h2>
+          <p class="hint">Risk comes from the hourly forecast for 10 PM–8 AM at each field. Locations are rounded to about 1 km.</p>
+          <div class="legend-row" id="riskLegend"></div>
+          <div id="map" role="img" aria-label="Map of registered fields coloured by tonight's frost risk"></div>
+        </div>
+        <div class="card">
+          <h2>Needs attention</h2>
+          <p class="hint">High-risk fields whose farmer hasn't reported any action yet.</p>
+          <ul class="attn" id="attention"></ul>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <h2>All fields</h2>
+        <div class="filters" role="group" aria-label="Filter fields">
+          <button class="chipbtn" data-filter="all" aria-pressed="true">All</button>
+          <button class="chipbtn" data-filter="high" aria-pressed="false">High risk</button>
+          <button class="chipbtn" data-filter="awaiting" aria-pressed="false">No response yet</button>
+          <button class="chipbtn" data-filter="acted" aria-pressed="false">Acted</button>
+        </div>
+        <div class="tablewrap"><table id="fieldTable" aria-label="All fields"></table></div>
+      </div>
+      <div class="card">
+        <h2>Last 10 nights</h2>
+        <p class="hint">Farmers sent a high-risk alert, and how many of them reported protecting their field.</p>
+        <div class="body">
+          <div class="chart" id="historyChart"></div>
+          <button id="historyTableToggle" style="margin-top:8px">Show as table</button>
+          <div class="tablewrap" id="historyTableWrap" hidden><table id="historyTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="backtest" role="tabpanel" aria-labelledby="tab-backtest" hidden>
+      <div id="btMissing" class="banner" hidden>
+        The backtest hasn't been generated yet. Run <code>npm run backtest</code>, then <code>npm run deploy</code>.
+      </div>
+      <div id="btContent" hidden>
+        <p class="method" id="btMethod"></p>
+        <div class="tiles" id="btTiles"></div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>Reported frost nights: would Paala have warned the evening before?</h2>
+          <p class="hint">Real frost reports from winter 2025–26 news, checked against the forecast Paala would have had.</p>
+          <div class="tablewrap"><table id="anchorTable"></table></div>
+        </div>
+        <div class="card">
+          <h2>Whole season, night by night</h2>
+          <p class="hint">Each square is one night. Colour = Paala's risk level from the day-before forecast. A dot = frost conditions actually occurred (same rule applied to what the weather really did).</p>
+          <div class="legend-row" id="heatLegend"></div>
+          <div class="body heat" id="heatmap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...children) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    }
+    for (const c of children) if (c != null) n.append(c);
+    return n;
+  };
+  const SVG = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs = {}) => {
+    const n = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // ---- risk levels: colour is never alone, each has a shape and a label ----
+  const RISK = {
+    HIGH: { label: 'High', hi: 'ज़्यादा', color: '--critical', shape: 'triangle' },
+    MEDIUM: { label: 'Medium', hi: 'मध्यम', color: '--warning', shape: 'diamond' },
+    LOW: { label: 'Low', hi: 'कम', color: '--good', shape: 'circle' },
+    UNKNOWN: { label: 'No data', hi: '—', color: '--unknown', shape: 'square' },
+  };
+  function shapeSvg(level, size = 14) {
+    const r = RISK[level] ?? RISK.UNKNOWN;
+    const s = sv('svg', { width: size, height: size, viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+    const fill = css(r.color); const ring = css('--surface-1');
+    let shape;
+    if (r.shape === 'triangle') shape = sv('path', { d: 'M8 1.5 L15 14.5 L1 14.5 Z' });
+    else if (r.shape === 'diamond') shape = sv('path', { d: 'M8 1 L15 8 L8 15 L1 8 Z' });
+    else if (r.shape === 'circle') shape = sv('circle', { cx: 8, cy: 8, r: 6.5 });
+    else shape = sv('rect', { x: 2, y: 2, width: 12, height: 12, rx: 2 });
+    shape.setAttribute('fill', fill); shape.setAttribute('stroke', ring); shape.setAttribute('stroke-width', '1.5');
+    s.append(shape);
+    return s;
+  }
+  const riskBadge = (level) => el('span', { class: 'risk' }, shapeSvg(level), el('span', { text: (RISK[level] ?? RISK.UNKNOWN).label }));
+
+  const hourLabel = (h) => (h == null ? '—' : `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`);
+  const temp = (t) => (t == null ? '—' : `${(Math.round(t * 10) / 10).toFixed(1).replace('-', '−')}°C`);
+  const ACTION = {
+    irrigated: 'Irrigated · सिंचाई', covered: 'Covered · ढका', could_not: "Couldn't · नहीं हो पाया",
+  };
+  const VIA = { button: 'button', agent: 'voice/chat', simulated: 'simulated' };
+  const CROP_EN = { potato: 'Potato', mustard: 'Mustard', chana: 'Chickpea', nursery: 'Veg. nursery', wheat: 'Wheat' };
+  const fmtNight = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+  // ---- tooltip (enhances, never gates: every value is also in a table) ----
+  const tip = $('tip');
+  function showTip(evt, rows, title) {
+    tip.replaceChildren();
+    if (title) tip.append(el('div', { style: 'margin-bottom:4px' }, el('b', { text: title })));
+    for (const [k, v] of rows) tip.append(el('div', { class: 'row' }, el('span', { class: 'muted', text: k }), el('strong', { text: v })));
+    tip.style.display = 'block';
+    const x = Math.min(evt.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.min(evt.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+    tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+  }
+  const hideTip = () => { tip.style.display = 'none'; };
+
+  // ---- auth ----
+  async function api(path) {
+    const res = await fetch(path, { credentials: 'same-origin' });
+    if (res.status === 401) { showLogin(); throw new Error('login'); }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+  function showLogin() { $('app').hidden = true; $('login').hidden = false; $('pw').focus(); }
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('loginError').textContent = '';
+    const res = await fetch('/api/login', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ password: $('pw').value }),
+    });
+    if (res.ok) { $('pw').value = ''; start(); } else {
+      const body = await res.json().catch(() => ({}));
+      $('loginError').textContent = body.error ?? 'Sign-in failed';
+    }
+  });
+  $('logout').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }); showLogin(); });
+
+  // ---- tabs ----
+  for (const t of document.querySelectorAll('.tab')) {
+    t.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('.tab')) {
+        const on = o === t;
+        o.setAttribute('aria-selected', String(on));
+        $(o.getAttribute('aria-controls')).hidden = !on;
+      }
+      if (t.id === 'tab-backtest') loadBacktest();
+      if (t.id === 'tab-tonight') setTimeout(() => { fitMap(); if (data) renderHistory(); }, 50);
+    });
+  }
+
+  // ---- Tonight ----
+  let data = null; let map = null; let markers = null; let filter = 'all'; let fitPts = []; const markerById = new Map();
+
+  function tile(label, value, sub, icon) {
+    return el('div', { class: 'tile' },
+      el('div', { class: 'label' }, icon ?? null, el('span', { text: label })),
+      el('div', { class: 'value', text: String(value) }),
+      sub ? el('div', { class: 'sub', text: sub }) : null);
+  }
+
+  function renderTiles() {
+    const s = data.stats;
+    const pct = s.alerted ? Math.round((s.acted / s.alerted) * 100) : 0;
+    $('tiles').replaceChildren(
+      tile('Fields registered', s.fields, s.demoFields ? `${s.demoFields} of them demo` : 'all real farmers'),
+      tile('High frost risk tonight', s.risk.HIGH, `${s.risk.MEDIUM} medium · ${s.risk.LOW} low`, shapeSvg('HIGH')),
+      tile('Alerts sent tonight', s.alerted, 'voice note at 4 PM'),
+      tile('Protected their field', `${s.acted} / ${s.alerted}`, s.alerted ? `${pct}% of alerted farmers` : 'no alerts yet tonight'),
+      tile('No response yet', s.awaiting, s.couldNot ? `${s.couldNot} said they couldn't` : 'reminder goes at 9 PM'),
+    );
+  }
+
+  function renderBanner() {
+    const n = data.stats.demoFields;
+    $('demoBanner').hidden = !n;
+    if (n) {
+      $('demoBanner').replaceChildren(
+        el('strong', { text: 'Demo data · ' }),
+        el('span', { text: `${n} of ${data.stats.fields} fields are demo farmers (marked DEMO). Their risk comes from the real forecast for their location, but they are never messaged; any responses shown for them are simulated.` }));
+    }
+  }
+
+  function riskLegend(container) {
+    container.replaceChildren(...['HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'].map((k) => el('span', {}, shapeSvg(k, 12), el('span', { text: RISK[k].label }))));
+  }
+
+  function statusText(f) {
+    if (f.action) return `${ACTION[f.action] ?? f.action}${f.actionVia ? ` (${VIA[f.actionVia] ?? f.actionVia})` : ''}`;
+    if (f.alerted) return f.reminded ? 'No response · reminded 9 PM' : 'No response yet';
+    if (f.medium) return 'Watch message sent';
+    return f.sensitive ? 'No alert needed' : 'Wheat: no alerts';
+  }
+
+  function renderMap() {
+    if (!window.L) { $('map').textContent = 'Map library could not load.'; return; }
+    if (!map) {
+      map = L.map('map', { scrollWheelZoom: false, attributionControl: true }).setView([29.5, 77], 6);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(map);
+      markers = L.layerGroup().addTo(map);
+    }
+    markers.clearLayers(); markerById.clear();
+    const pts = [];
+    for (const f of data.fields) {
+      const icon = L.divIcon({ className: '', html: shapeSvg(f.risk, f.risk === 'HIGH' ? 22 : 16).outerHTML, iconSize: [22, 22], iconAnchor: [11, 11] });
+      const m = L.marker([f.lat, f.lon], { icon, title: `${f.name}: ${RISK[f.risk].label}` });
+      const pop = el('div', {},
+        el('div', {}, el('b', { text: f.name }), f.demo ? el('span', { class: 'demo-tag', text: 'DEMO' }) : null),
+        el('div', { class: 'muted', text: `${CROP_EN[f.crop]} · ${f.cropHi} · ${f.place}` }),
+        el('div', { style: 'margin-top:6px' }, riskBadge(f.risk), el('span', { class: 'muted', text: `  ${temp(f.minTemp)} around ${hourLabel(f.coldestHour)}` })),
+        el('div', { style: 'margin-top:4px', text: statusText(f) }),
+        f.reasons.length ? el('div', { class: 'muted', style: 'margin-top:4px;font-size:12px', text: f.reasons.join('; ') }) : null);
+      m.bindPopup(pop);
+      m.addTo(markers); markerById.set(f.id, m); pts.push([f.lat, f.lon]);
+    }
+    const first = !fitPts.length;
+    fitPts = pts;
+    if (first) fitMap();
+  }
+  // Leaflet can only size itself once the map is visible, so this runs again after the page appears.
+  function fitMap() {
+    if (!map) return;
+    map.invalidateSize();
+    if (fitPts.length) map.fitBounds(fitPts, { padding: [30, 30], maxZoom: 8 });
+  }
+
+  function renderAttention() {
+    const list = data.fields.filter((f) => f.risk === 'HIGH' && !f.action);
+    const ul = $('attention');
+    if (!list.length) {
+      ul.replaceChildren(el('li', { style: 'cursor:default' }, shapeSvg('LOW'), el('span', { text: 'Nothing waiting. Every high-risk farmer has responded.' })));
+      return;
+    }
+    ul.replaceChildren(...list.map((f) => el('li', {
+      tabindex: '0',
+      onclick: () => focusField(f.id),
+      onkeydown: (e) => { if (e.key === 'Enter') focusField(f.id); },
+    },
+    shapeSvg(f.risk),
+    el('div', {},
+      el('div', { class: 'who' }, el('span', { text: f.name }), f.demo ? el('span', { class: 'demo-tag', text: 'DEMO' }) : null),
+      el('div', { class: 'meta', text: `${CROP_EN[f.crop]} · ${f.place} · ${temp(f.minTemp)} at ${hourLabel(f.coldestHour)}` })),
+    el('span', { class: 'pill', text: f.alerted ? (f.reminded ? 'Reminded' : 'Alerted') : 'Not alerted yet' }))));
+  }
+
+  function focusField(id) {
+    const m = markerById.get(id);
+    if (m && map) { map.setView(m.getLatLng(), 9); m.openPopup(); $('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+
+  function renderTable() {
+    const rows = data.fields.filter((f) => (filter === 'all')
+      || (filter === 'high' && f.risk === 'HIGH')
+      || (filter === 'awaiting' && f.alerted && !f.action)
+      || (filter === 'acted' && ['irrigated', 'covered'].includes(f.action)));
+    const head = el('tr', {}, ...['Farmer', 'Crop', 'Place', 'Risk tonight', 'Coldest', 'Lowest temp', 'Alert', 'Response', 'Forecast'].map((h, i) => el('th', { class: [5].includes(i) ? 'num' : '', text: h })));
+    const body = rows.map((f) => el('tr', {},
+      el('td', {}, el('span', { text: f.name }), f.demo ? el('span', { class: 'demo-tag', text: 'DEMO' }) : null),
+      el('td', { text: `${CROP_EN[f.crop]} · ${f.cropHi}` }),
+      el('td', { class: 'muted', text: f.place }),
+      el('td', {}, riskBadge(f.risk)),
+      el('td', { text: hourLabel(f.coldestHour) }),
+      el('td', { class: 'num', text: temp(f.minTemp) }),
+      el('td', { text: f.alerted ? 'High alert' : f.medium ? 'Watch' : '—' }),
+      el('td', {}, el('span', { class: `pill${['irrigated', 'covered'].includes(f.action) ? ' ok' : ''}`, text: statusText(f) })),
+      el('td', { class: 'muted', text: f.source ?? '—' })));
+    $('fieldTable').replaceChildren(el('thead', {}, head), el('tbody', {}, ...(body.length ? body : [el('tr', {}, el('td', { colspan: '9', class: 'muted', text: 'No fields match this filter.' }))])));
+  }
+  for (const b of document.querySelectorAll('[data-filter]')) {
+    b.addEventListener('click', () => {
+      filter = b.dataset.filter;
+      for (const o of document.querySelectorAll('[data-filter]')) o.setAttribute('aria-pressed', String(o === b));
+      renderTable();
+    });
+  }
+
+  // Grouped bars, one baseline, 2 px gap between bars, 4 px rounded tops, hover tooltip per night.
+  function renderHistory() {
+    const h = data.history;
+    const W = Math.max(320, $('historyChart').clientWidth || 700); const H = 220;
+    const m = { t: 10, r: 10, b: 28, l: 34 };
+    const max = Math.max(4, ...h.map((d) => d.alerted));
+    const step = (W - m.l - m.r) / h.length;
+    const bw = Math.min(22, (step - 10) / 2);
+    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
+    const svg = sv('svg', { width: '100%', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Alerts and responses over the last 10 nights' });
+    const ticks = max <= 5 ? [0, 1, 2, 3, 4, 5].filter((t) => t <= max) : [0, Math.round(max / 2), max];
+    for (const t of ticks) {
+      svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: css('--grid') }));
+      const tx = sv('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end' }); tx.textContent = t; svg.append(tx);
+    }
+    const bar = (x, v, color) => {
+      if (!v) return null;
+      const top = y(v); const bottom = y(0); const r = Math.min(4, bw / 2, bottom - top);
+      return sv('path', { d: `M${x},${bottom} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${bottom} Z`, fill: color });
+    };
+    h.forEach((d, i) => {
+      const cx = m.l + step * i + step / 2;
+      const g = sv('g');
+      const b1 = bar(cx - bw - 1, d.alerted, css('--series-1')); const b2 = bar(cx + 1, d.acted, css('--series-2'));
+      if (b1) g.append(b1); if (b2) g.append(b2);
+      const hit = sv('rect', { x: cx - step / 2, y: m.t, width: step, height: H - m.t - m.b, fill: 'transparent', tabindex: '0' });
+      const rows = [['Alerted (high risk)', String(d.alerted)], ['Protected their field', String(d.acted)], ["Couldn't", String(d.couldNot)], ['Watch messages', String(d.medium)]];
+      hit.addEventListener('pointermove', (e) => showTip(e, rows, `Night of ${fmtNight(d.night)}`));
+      hit.addEventListener('pointerleave', hideTip);
+      hit.addEventListener('focus', () => { const bb = hit.getBoundingClientRect(); showTip({ clientX: bb.right, clientY: bb.top }, rows, `Night of ${fmtNight(d.night)}`); });
+      hit.addEventListener('blur', hideTip);
+      g.append(hit);
+      const lab = sv('text', { x: cx, y: H - 8, 'text-anchor': 'middle' }); lab.textContent = fmtNight(d.night);
+      g.append(lab); svg.append(g);
+    });
+    svg.append(sv('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--text-secondary') }));
+    const legend = el('div', { class: 'legend' },
+      el('span', {}, el('i', { style: `background:${css('--series-1')}` }), el('span', { text: 'Alerted (high risk)' })),
+      el('span', {}, el('i', { style: `background:${css('--series-2')}` }), el('span', { text: 'Protected their field' })));
+    $('historyChart').replaceChildren(legend, svg);
+    $('historyTable').replaceChildren(
+      el('thead', {}, el('tr', {}, ...['Night', 'Alerted', 'Protected', "Couldn't", 'Watch'].map((t, i) => el('th', { class: i ? 'num' : '', text: t })))),
+      el('tbody', {}, ...h.map((d) => el('tr', {}, el('td', { text: fmtNight(d.night) }), ...[d.alerted, d.acted, d.couldNot, d.medium].map((v) => el('td', { class: 'num', text: String(v) }))))));
+  }
+  $('historyTableToggle').addEventListener('click', () => {
+    const w = $('historyTableWrap'); w.hidden = !w.hidden;
+    $('historyTableToggle').textContent = w.hidden ? 'Show as table' : 'Hide table';
+  });
+
+  function renderNight() {
+    const ago = Math.max(0, Math.round((Date.now() - Date.parse(data.generatedAt)) / 60000));
+    $('nightLabel').replaceChildren(
+      el('div', {}, el('span', { text: 'Night of ' }), el('strong', { text: fmtNight(data.nightDate) }), el('span', { text: ` · ${data.window}` })),
+      el('div', { style: 'font-size:12px', text: ago ? `Updated ${ago} min ago` : 'Updated just now' }));
+  }
+
+  async function loadTonight() {
+    data = await api('/api/overview');
+    renderNight(); renderBanner(); renderTiles(); riskLegend($('riskLegend'));
+    renderMap(); renderAttention(); renderTable(); renderHistory();
+  }
+
+  // ---- Backtest ----
+  let bt = null;
+  async function loadBacktest() {
+    if (!bt) bt = await api('/api/backtest');
+    if (bt.missing) { $('btMissing').hidden = false; $('btContent').hidden = true; return; }
+    $('btMissing').hidden = true; $('btContent').hidden = false;
+    const mtd = bt.method;
+    $('btMethod').textContent = `${bt.stations.length} places in Punjab, Haryana, Rajasthan and UP, every night from ${fmtNight(bt.period.start)} to ${fmtNight(bt.period.end)}. `
+      + `“Paala's forecast” is ${mtd.forecastLabel}. “What happened” is ${mtd.truthLabel}, with the same frost rule applied. `
+      + 'Frost forms at ground level, so the rule is meant to fire before the air itself reaches 0°C.';
+    const o = bt.metrics.overall;
+    const pc = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
+    $('btTiles').replaceChildren(
+      tile('Place-nights checked', o.total, `${bt.stations.length} places × ${bt.nights.length} nights`),
+      tile('Frost nights that happened', o.hits + o.misses, 'high risk by the rule, in reality'),
+      tile('Warned the evening before', pc(o.pod), `${o.hits} caught, ${o.misses} missed`, shapeSvg('HIGH')),
+      tile('Alerts that were false alarms', pc(o.far), `${o.falseAlarms} of ${o.hits + o.falseAlarms} alerts`),
+      tile('Alerts per farmer per season', o.alertsPerStation, 'average across the places'));
+    renderAnchors(); riskLegend($('heatLegend')); renderHeatmap();
+  }
+
+  function renderAnchors() {
+    const head = el('tr', {}, ...['Night', 'Place', 'What was reported', "Paala's forecast (day before)", 'Lowest forecast', 'Would warn?', 'Source'].map((t) => el('th', { text: t })));
+    const rows = bt.anchors.map((a) => el('tr', {},
+      el('td', { text: `${fmtNight(a.night)} → morning` }),
+      el('td', { text: a.place }),
+      el('td', { text: a.reported }),
+      el('td', {}, riskBadge(a.pred ?? 'UNKNOWN')),
+      el('td', { class: 'num', text: temp(a.predMin) }),
+      el('td', { text: a.pred === 'HIGH' ? 'Yes, 4 PM voice alert' : a.pred === 'MEDIUM' ? 'Watch message' : 'No' }),
+      el('td', {}, el('a', { href: a.url, target: '_blank', rel: 'noopener', text: a.source }))));
+    $('anchorTable').replaceChildren(el('thead', {}, head), el('tbody', {}, ...rows));
+  }
+
+  function renderHeatmap() {
+    const c = 13; const gap = 2; const left = 120; const top = 22;
+    const W = left + bt.nights.length * (c + gap) + 10; const H = top + bt.stations.length * (c + gap) + 8;
+    const svg = sv('svg', { width: W, height: H, role: 'img', 'aria-label': 'Night-by-night backtest heatmap' });
+    bt.nights.forEach((n, i) => {
+      if (n.endsWith('-01') || i === 0) {
+        const t = sv('text', { x: left + i * (c + gap), y: 12 });
+        t.textContent = new Date(`${n}T12:00:00Z`).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }); svg.append(t);
+      }
+    });
+    bt.stations.forEach((s, r) => {
+      const t = sv('text', { x: left - 8, y: top + r * (c + gap) + c - 2, 'text-anchor': 'end' }); t.textContent = s.name; svg.append(t);
+      bt.cells[s.id].forEach((cell, i) => {
+        const x = left + i * (c + gap); const y = top + r * (c + gap);
+        const color = css((RISK[cell.pred] ?? RISK.UNKNOWN).color);
+        const rect = sv('rect', { class: 'cell', x, y, width: c, height: c, rx: 2, fill: cell.pred === 'LOW' ? css('--grid') : color, tabindex: '0' });
+        const rows = [['Paala (day before)', `${RISK[cell.pred]?.label ?? '—'} · ${temp(cell.predMin)}`], ['What happened', `${RISK[cell.obs]?.label ?? '—'} · ${temp(cell.obsMin)}`]];
+        const title = `${s.name} · night of ${fmtNight(cell.night)}`;
+        rect.addEventListener('pointermove', (e) => showTip(e, rows, title));
+        rect.addEventListener('pointerleave', hideTip);
+        rect.addEventListener('focus', () => { const bb = rect.getBoundingClientRect(); showTip({ clientX: bb.right, clientY: bb.bottom }, rows, title); });
+        rect.addEventListener('blur', hideTip);
+        svg.append(rect);
+        if (cell.obs === 'HIGH') svg.append(sv('circle', { cx: x + c / 2, cy: y + c / 2, r: 2.6, fill: css('--text-primary'), 'pointer-events': 'none' }));
+      });
+    });
+    $('heatmap').replaceChildren(svg);
+    $('heatLegend').append(el('span', {}, el('span', { style: `display:inline-block;width:8px;height:8px;border-radius:50%;background:${css('--text-primary')}` }), el('span', { text: 'Frost conditions actually happened' })));
+  }
+
+  // ---- start ----
+  $('refresh').addEventListener('click', () => loadTonight().catch(() => {}));
+  async function start() {
+    try {
+      await loadTonight();
+      $('login').hidden = true; $('app').hidden = false;
+      // Map and chart were drawn while hidden (no size yet); draw them again now that they're visible.
+      requestAnimationFrame(() => { fitMap(); renderHistory(); });
+    } catch (e) { if (e.message !== 'login') console.error(e); }
+  }
+  let resizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (data && !$('tonight').hidden) renderHistory(); }, 150); });
+  setInterval(() => { if (!$('app').hidden && !document.hidden) loadTonight().catch(() => {}); }, 60000);
+  start();
+})();
+</script>
+</body>
+</html>

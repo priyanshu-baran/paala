@@ -1,6 +1,6 @@
 {
   "name": "paala",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Field-level frost warnings for farmers, in Hindi, on AWS",
   "type": "module",
@@ -9,7 +9,10 @@
     "build": "node scripts/build.mjs",
     "deploy": "npm test && npm run build && sam deploy",
     "smoke": "node scripts/smoke-fakes.mjs",
-    "eval": "node scripts/eval-agent.mjs"
+    "eval": "node scripts/eval-agent.mjs",
+    "backtest": "node scripts/backtest.mjs",
+    "demo:seed": "node scripts/seed-demo.mjs",
+    "check:now": "sam remote invoke FrostCheckFunction --event '{\"slot\":\"16\"}'"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.900.0",
@@ -22,7 +25,8 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "@aws-sdk/client-cloudformation": "^3.900.0"
   },
   "license": "MIT"
 }

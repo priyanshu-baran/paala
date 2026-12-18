@@ -126,3 +126,14 @@ export async function recordFieldAction(chatId, nightDate, action) {
     }));
   }
 }
+
+export async function scanAlerts() {
+  const items = [];
+  let ExclusiveStartKey;
+  do {
+    const out = await ddb.send(new ScanCommand({ TableName: ALERTS, ExclusiveStartKey }));
+    items.push(...(out.Items ?? []));
+    ExclusiveStartKey = out.LastEvaluatedKey;
+  } while (ExclusiveStartKey);
+  return items;
+}

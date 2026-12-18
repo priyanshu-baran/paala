@@ -24,6 +24,14 @@ Hours from 10 PM to 8 AM are checked one by one. A *clear, calm* hour has cloud 
 
 Advice comes only from a fixed table based on IMD's cold-wave advisory. The software never invents farming advice.
 
+## Officer dashboard
+A password-protected page for agriculture officers (served by Lambda through Amazon CloudFront):
+- **Tonight:** a map of every registered field shaped and coloured by tonight's frost risk, who was alerted at 4 PM, who reported protecting their field (by button or by voice), and who still needs a follow-up.
+- **Last 10 nights:** alerts sent vs farmers who acted.
+- **Backtest:** last winter (Dec 2025 – Feb 2026) replayed night by night at 8 places, plus real frost reports from the news, checked against the forecast Paala would have had the day before.
+
+Real farmers appear with a shortened name and a location rounded to about 1 km. Demo farmers (for showing the dashboard) are labelled DEMO, get real forecasts for their location, and are never messaged.
+
 ## AWS architecture (always-free tier)
 
 | Part | Service |
@@ -37,6 +45,7 @@ Advice comes only from a fixed table based on IMD's cold-wave advisory. The soft
 | Hindi speech → text | Amazon Transcribe streaming (hi-IN) |
 | Talk-back agent | Strands Agents (AWS open source) + Amazon Bedrock (Nova Lite) |
 | Agent hand-off | Lambda async invoke (bot replies to Telegram at once) |
+| Officer dashboard | AWS Lambda Function URL + Amazon CloudFront |
 | Infrastructure as code | AWS SAM |
 
 Cost guards: DynamoDB in provisioned mode (always free), Polly audio cached by Telegram `file_id`, max 30 AI conversations per farmer per day, no retries on the agent.
@@ -47,15 +56,25 @@ npm install
 npm test          # frost rule, Hindi speech text
 npm run smoke     # all three functions end to end with fake AWS, Telegram and Bedrock
 npm run eval      # real Bedrock models on 9 Hindi test cases (results in eval-results/)
+npm run backtest  # last winter replayed night by night (results in backtest/, shown in the dashboard)
+```
+
+## Demo farmers
+```
+npm run demo:seed                 # add 24 labelled demo farmers (never messaged)
+npm run demo:seed -- --simulate   # mark some of tonight's demo alerts as answered (labelled "simulated")
+npm run demo:seed -- --remove     # remove them all
 ```
 
 ## Deploy
 ```
 npm run deploy    # tests -> esbuild bundles into dist/ -> sam deploy
 ```
-Requires SSM parameters `/paala/telegram-token` and `/paala/webhook-secret` (SecureString).
+Requires SSM parameters `/paala/telegram-token`, `/paala/webhook-secret` and `/paala/dashboard-password` (SecureString).
 
 ## Credits
 - Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); backup source [MET Norway Locationforecast](https://api.met.no) (CC BY 4.0), used only when Open-Meteo is unavailable
 - Frost advice: India Meteorological Department cold-wave advisory
+- Map: [Leaflet](https://leafletjs.com) and © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Backtest frost reports: Hindustan Times, Millennium Post, The Tribune, OneIndia (linked in `scripts/backtest.mjs`)
 - AI tools used while building: Claude (Anthropic)

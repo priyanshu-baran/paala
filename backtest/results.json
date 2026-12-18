@@ -1,0 +1,5268 @@
+{
+ "generatedAt": "2026-12-18T08:38:52.613Z",
+ "period": {
+  "start": "2025-12-01",
+  "end": "2026-02-15"
+ },
+ "method": {
+  "forecast": "previous_day1",
+  "forecastLabel": "the forecast made 24 hours earlier (Open-Meteo Previous Runs API), a slightly harder test than the real 4 PM forecast",
+  "truth": "open-meteo-archive",
+  "truthLabel": "reanalysis of what the weather actually did (Open-Meteo Historical Weather API), which is smoother than a real thermometer in a field",
+  "window": "22:00–08:00 IST",
+  "rule": "frost rule v2 (src/lib/frost-rule.mjs)"
+ },
+ "stations": [
+  {
+   "id": "gurugram",
+   "name": "Gurugram",
+   "state": "Haryana",
+   "lat": 28.4595,
+   "lon": 77.0266
+  },
+  {
+   "id": "narnaul",
+   "name": "Narnaul",
+   "state": "Haryana",
+   "lat": 28.0444,
+   "lon": 76.1083
+  },
+  {
+   "id": "hisar",
+   "name": "Hisar",
+   "state": "Haryana",
+   "lat": 29.1492,
+   "lon": 75.7217
+  },
+  {
+   "id": "bathinda",
+   "name": "Bathinda",
+   "state": "Punjab",
+   "lat": 30.211,
+   "lon": 74.9455
+  },
+  {
+   "id": "amritsar",
+   "name": "Amritsar",
+   "state": "Punjab",
+   "lat": 31.634,
+   "lon": 74.8723
+  },
+  {
+   "id": "jalandhar",
+   "name": "Jalandhar",
+   "state": "Punjab",
+   "lat": 31.326,
+   "lon": 75.5762
+  },
+  {
+   "id": "fatehpur",
+   "name": "Fatehpur (Sikar)",
+   "state": "Rajasthan",
+   "lat": 27.9939,
+   "lon": 74.9573
+  },
+  {
+   "id": "agra",
+   "name": "Agra",
+   "state": "Uttar Pradesh",
+   "lat": 27.1767,
+   "lon": 78.0081
+  }
+ ],
+ "nights": [
+  "2025-12-01",
+  "2025-12-02",
+  "2025-12-03",
+  "2025-12-04",
+  "2025-12-05",
+  "2025-12-06",
+  "2025-12-07",
+  "2025-12-08",
+  "2025-12-09",
+  "2025-12-10",
+  "2025-12-11",
+  "2025-12-12",
+  "2025-12-13",
+  "2025-12-14",
+  "2025-12-15",
+  "2025-12-16",
+  "2025-12-17",
+  "2025-12-18",
+  "2025-12-19",
+  "2025-12-20",
+  "2025-12-21",
+  "2025-12-22",
+  "2025-12-23",
+  "2025-12-24",
+  "2025-12-25",
+  "2025-12-26",
+  "2025-12-27",
+  "2025-12-28",
+  "2025-12-29",
+  "2025-12-30",
+  "2025-12-31",
+  "2026-01-01",
+  "2026-01-02",
+  "2026-01-03",
+  "2026-01-04",
+  "2026-01-05",
+  "2026-01-06",
+  "2026-01-07",
+  "2026-01-08",
+  "2026-01-09",
+  "2026-01-10",
+  "2026-01-11",
+  "2026-01-12",
+  "2026-01-13",
+  "2026-01-14",
+  "2026-01-15",
+  "2026-01-16",
+  "2026-01-17",
+  "2026-01-18",
+  "2026-01-19",
+  "2026-01-20",
+  "2026-01-21",
+  "2026-01-22",
+  "2026-01-23",
+  "2026-01-24",
+  "2026-01-25",
+  "2026-01-26",
+  "2026-01-27",
+  "2026-01-28",
+  "2026-01-29",
+  "2026-01-30",
+  "2026-01-31",
+  "2026-02-01",
+  "2026-02-02",
+  "2026-02-03",
+  "2026-02-04",
+  "2026-02-05",
+  "2026-02-06",
+  "2026-02-07",
+  "2026-02-08",
+  "2026-02-09",
+  "2026-02-10",
+  "2026-02-11",
+  "2026-02-12",
+  "2026-02-13",
+  "2026-02-14",
+  "2026-02-15"
+ ],
+ "cells": {
+  "gurugram": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 12.2
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 9.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 11.7,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 10.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 5.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 3.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.4
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "HIGH",
+    "predMin": 2.6,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 2.2
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 4.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 3.4
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "MEDIUM",
+    "predMin": 3.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.1
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 4.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 4.1
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 14.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 14.5
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "LOW",
+    "predMin": 4.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "LOW",
+    "predMin": 4.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.1
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "MEDIUM",
+    "predMin": 3.8,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.3
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 12.8,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 11.7
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.9
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 11.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 13.1
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 11.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.9
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.5
+   }
+  ],
+  "narnaul": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 8.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 7.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 9.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 9.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 12.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 10.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 7.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 11.1,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 12.2
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 1,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 5.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 4.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 6.2
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 4.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 5.2
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 3.5,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3.6
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "MEDIUM",
+    "predMin": 3.2,
+    "predHour": 5,
+    "obs": "MEDIUM",
+    "obsMin": 3.5
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 5.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.4
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 4.6
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 5.5,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.4
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 14.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 14.7
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "LOW",
+    "predMin": 2.6,
+    "predHour": 7,
+    "obs": "HIGH",
+    "obsMin": 4.2
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "MEDIUM",
+    "predMin": 3,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3.8
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "MEDIUM",
+    "predMin": 3.4,
+    "predHour": 6,
+    "obs": "MEDIUM",
+    "obsMin": 3.7
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 23,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 11.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.7
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 11.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 12.1,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 12.7
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 10.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 11.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 12.9
+   }
+  ],
+  "hisar": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 9.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 7.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 11.7,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.1
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 5.2
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 4.5,
+    "predHour": 1,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 5.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 3.8,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "MEDIUM",
+    "predMin": 2.8,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 1.9
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 4.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 3.8
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "MEDIUM",
+    "predMin": 3.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 4.6
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "MEDIUM",
+    "predMin": 3.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 2.4
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 5.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.4
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 14,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 14.5
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "HIGH",
+    "predMin": 2.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "MEDIUM",
+    "predMin": 4.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.1
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "MEDIUM",
+    "predMin": 3.5,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.2
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 5.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 9.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 11.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.7
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.6
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 11.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 12,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.5
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 12.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 12.7
+   }
+  ],
+  "bathinda": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 6.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 9.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 10.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 11.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 11.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 10.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 12.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.2
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 12.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 12,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.4
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 8.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.9
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.9
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.9
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 4.9,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 5.1,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 3.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.8
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "LOW",
+    "predMin": 3.9,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3.5
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 3.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 3.2
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "MEDIUM",
+    "predMin": 3.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.6
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 2.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 2.3
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.6
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 13,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.3
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "HIGH",
+    "predMin": 3.6,
+    "predHour": 4,
+    "obs": "HIGH",
+    "obsMin": 4
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "LOW",
+    "predMin": 5.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 6.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 10.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 9.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 11.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.1
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.2
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 12.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.5
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.8
+   }
+  ],
+  "amritsar": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 6.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.9
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 7.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 7.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 7.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 6.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.2
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 1,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 8.9
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.2,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 4.5,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 4.7,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 4.6
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "MEDIUM",
+    "predMin": 3.7,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 2.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 3.9
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "LOW",
+    "predMin": 3.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 3.3
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 4.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 3.9
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "LOW",
+    "predMin": 4.9,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 4.5
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 4.6,
+    "predHour": 0,
+    "obs": "LOW",
+    "obsMin": 4.5
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 3.5
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 4.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.5
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 5,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 4.5
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 0,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 4.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.7
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 4.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.9
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 12.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.8
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "HIGH",
+    "predMin": 2.8,
+    "predHour": 5,
+    "obs": "MEDIUM",
+    "obsMin": 3.7
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "MEDIUM",
+    "predMin": 4.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.5
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 7.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 5.3,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.2
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.3
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   }
+  ],
+  "jalandhar": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.3
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 7.1
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.8
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 6.2,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 6.3
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 4.3,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 5.2
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "MEDIUM",
+    "predMin": 3.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 2.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.3
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "LOW",
+    "predMin": 5,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 3.3
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 4.2,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 1.9
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "LOW",
+    "predMin": 5,
+    "predHour": 1,
+    "obs": "LOW",
+    "obsMin": 4.9
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 5.2
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 4.5
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 5.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.7
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 6.2
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 5.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.3
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 4.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 4.2
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 11.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.1
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "MEDIUM",
+    "predMin": 2.8,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3.9
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "LOW",
+    "predMin": 3.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.3
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 9.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 6.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 6.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 8.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 7.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "MEDIUM",
+    "predMin": 5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.8
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.3
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   }
+  ],
+  "fatehpur": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 9.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.1
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 8.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 11.5,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 12
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 13.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.9
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.8
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.7
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 6.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 7.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 12.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.4
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 7.9,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 5.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.6
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 5.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "MEDIUM",
+    "predMin": 4.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.5
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 7.7
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 5.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.8
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "MEDIUM",
+    "predMin": 3.3,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "HIGH",
+    "predMin": 2,
+    "predHour": 7,
+    "obs": "HIGH",
+    "obsMin": 3
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 5.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "MEDIUM",
+    "predMin": 5,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.9
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "MEDIUM",
+    "predMin": 4.2,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 4.4
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 4.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.4
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 13.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 13.8
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "LOW",
+    "predMin": 4.2,
+    "predHour": 7,
+    "obs": "HIGH",
+    "obsMin": 4.1
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "MEDIUM",
+    "predMin": 2.8,
+    "predHour": 7,
+    "obs": "MEDIUM",
+    "obsMin": 3.1
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "HIGH",
+    "predMin": 2.3,
+    "predHour": 6,
+    "obs": "HIGH",
+    "obsMin": 3.3
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.2
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 6.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.2
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 7.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 13,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.1
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 8.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 7.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.8
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 8.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 10.5,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 12.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.5
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 12.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.6
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 10.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 13.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 12.8
+   }
+  ],
+  "agra": [
+   {
+    "night": "2025-12-01",
+    "pred": "LOW",
+    "predMin": 12.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 13.2
+   },
+   {
+    "night": "2025-12-02",
+    "pred": "LOW",
+    "predMin": 12.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.8
+   },
+   {
+    "night": "2025-12-03",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2025-12-04",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.3
+   },
+   {
+    "night": "2025-12-05",
+    "pred": "LOW",
+    "predMin": 8.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2025-12-06",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2025-12-07",
+    "pred": "LOW",
+    "predMin": 11.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-08",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2025-12-09",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.7
+   },
+   {
+    "night": "2025-12-10",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-11",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-12",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.8
+   },
+   {
+    "night": "2025-12-13",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10
+   },
+   {
+    "night": "2025-12-14",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.7
+   },
+   {
+    "night": "2025-12-15",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.5
+   },
+   {
+    "night": "2025-12-16",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2025-12-17",
+    "pred": "LOW",
+    "predMin": 10.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.9
+   },
+   {
+    "night": "2025-12-18",
+    "pred": "LOW",
+    "predMin": 11,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2025-12-19",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.1
+   },
+   {
+    "night": "2025-12-20",
+    "pred": "LOW",
+    "predMin": 9.9,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2025-12-21",
+    "pred": "LOW",
+    "predMin": 10.2,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 10.6
+   },
+   {
+    "night": "2025-12-22",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 3,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2025-12-23",
+    "pred": "LOW",
+    "predMin": 11.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 12.3
+   },
+   {
+    "night": "2025-12-24",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.6
+   },
+   {
+    "night": "2025-12-25",
+    "pred": "LOW",
+    "predMin": 8.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2025-12-26",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.7
+   },
+   {
+    "night": "2025-12-27",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.9
+   },
+   {
+    "night": "2025-12-28",
+    "pred": "LOW",
+    "predMin": 8.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 9.2
+   },
+   {
+    "night": "2025-12-29",
+    "pred": "LOW",
+    "predMin": 8.8,
+    "predHour": 2,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2025-12-30",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2025-12-31",
+    "pred": "LOW",
+    "predMin": 10.8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 9.9
+   },
+   {
+    "night": "2026-01-01",
+    "pred": "LOW",
+    "predMin": 9.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2026-01-02",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8
+   },
+   {
+    "night": "2026-01-03",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.9
+   },
+   {
+    "night": "2026-01-04",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-05",
+    "pred": "LOW",
+    "predMin": 7.2,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2026-01-06",
+    "pred": "LOW",
+    "predMin": 8,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.7
+   },
+   {
+    "night": "2026-01-07",
+    "pred": "LOW",
+    "predMin": 5.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-08",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 6.4
+   },
+   {
+    "night": "2026-01-09",
+    "pred": "LOW",
+    "predMin": 7.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6
+   },
+   {
+    "night": "2026-01-10",
+    "pred": "LOW",
+    "predMin": 7.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.8
+   },
+   {
+    "night": "2026-01-11",
+    "pred": "MEDIUM",
+    "predMin": 4.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.3
+   },
+   {
+    "night": "2026-01-12",
+    "pred": "LOW",
+    "predMin": 6.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.5
+   },
+   {
+    "night": "2026-01-13",
+    "pred": "LOW",
+    "predMin": 6.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.3
+   },
+   {
+    "night": "2026-01-14",
+    "pred": "LOW",
+    "predMin": 6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 5.9
+   },
+   {
+    "night": "2026-01-15",
+    "pred": "LOW",
+    "predMin": 7.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.6
+   },
+   {
+    "night": "2026-01-16",
+    "pred": "LOW",
+    "predMin": 6.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 6.1
+   },
+   {
+    "night": "2026-01-17",
+    "pred": "LOW",
+    "predMin": 8.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.4
+   },
+   {
+    "night": "2026-01-18",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.1
+   },
+   {
+    "night": "2026-01-19",
+    "pred": "LOW",
+    "predMin": 10,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.1
+   },
+   {
+    "night": "2026-01-20",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-01-21",
+    "pred": "LOW",
+    "predMin": 9.4,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.5
+   },
+   {
+    "night": "2026-01-22",
+    "pred": "LOW",
+    "predMin": 15,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 14.3
+   },
+   {
+    "night": "2026-01-23",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.7
+   },
+   {
+    "night": "2026-01-24",
+    "pred": "LOW",
+    "predMin": 6.5,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 7.4
+   },
+   {
+    "night": "2026-01-25",
+    "pred": "LOW",
+    "predMin": 5.7,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 6.5
+   },
+   {
+    "night": "2026-01-26",
+    "pred": "LOW",
+    "predMin": 11.4,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 11.7
+   },
+   {
+    "night": "2026-01-27",
+    "pred": "LOW",
+    "predMin": 13.8,
+    "predHour": 4,
+    "obs": "LOW",
+    "obsMin": 12.7
+   },
+   {
+    "night": "2026-01-28",
+    "pred": "LOW",
+    "predMin": 8.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.4
+   },
+   {
+    "night": "2026-01-29",
+    "pred": "LOW",
+    "predMin": 10.1,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9
+   },
+   {
+    "night": "2026-01-30",
+    "pred": "LOW",
+    "predMin": 7.7,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 8.5
+   },
+   {
+    "night": "2026-01-31",
+    "pred": "LOW",
+    "predMin": 11.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-02-01",
+    "pred": "LOW",
+    "predMin": 12.7,
+    "predHour": 5,
+    "obs": "LOW",
+    "obsMin": 12.1
+   },
+   {
+    "night": "2026-02-02",
+    "pred": "LOW",
+    "predMin": 10.4,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11
+   },
+   {
+    "night": "2026-02-03",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.3
+   },
+   {
+    "night": "2026-02-04",
+    "pred": "LOW",
+    "predMin": 9.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 9.6
+   },
+   {
+    "night": "2026-02-05",
+    "pred": "LOW",
+    "predMin": 9.6,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 10.2
+   },
+   {
+    "night": "2026-02-06",
+    "pred": "LOW",
+    "predMin": 11.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-02-07",
+    "pred": "LOW",
+    "predMin": 11.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-02-08",
+    "pred": "LOW",
+    "predMin": 9.8,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.5
+   },
+   {
+    "night": "2026-02-09",
+    "pred": "LOW",
+    "predMin": 10.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.5
+   },
+   {
+    "night": "2026-02-10",
+    "pred": "LOW",
+    "predMin": 12.3,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.6
+   },
+   {
+    "night": "2026-02-11",
+    "pred": "LOW",
+    "predMin": 12.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.2
+   },
+   {
+    "night": "2026-02-12",
+    "pred": "LOW",
+    "predMin": 11.6,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 11.8
+   },
+   {
+    "night": "2026-02-13",
+    "pred": "LOW",
+    "predMin": 10.3,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 10.8
+   },
+   {
+    "night": "2026-02-14",
+    "pred": "LOW",
+    "predMin": 12.2,
+    "predHour": 6,
+    "obs": "LOW",
+    "obsMin": 12.5
+   },
+   {
+    "night": "2026-02-15",
+    "pred": "LOW",
+    "predMin": 12.9,
+    "predHour": 7,
+    "obs": "LOW",
+    "obsMin": 13.2
+   }
+  ]
+ },
+ "metrics": {
+  "overall": {
+   "total": 616,
+   "hits": 3,
+   "misses": 2,
+   "falseAlarms": 3,
+   "correctNegatives": 608,
+   "pod": 0.6,
+   "far": 0.5,
+   "csi": 0.375,
+   "alertsPerStation": 0.8
+  },
+  "byStation": {
+   "gurugram": {
+    "total": 77,
+    "hits": 0,
+    "misses": 0,
+    "falseAlarms": 1,
+    "correctNegatives": 76,
+    "pod": null,
+    "far": 1,
+    "csi": 0,
+    "alertsPerStation": 1
+   },
+   "narnaul": {
+    "total": 77,
+    "hits": 0,
+    "misses": 1,
+    "falseAlarms": 0,
+    "correctNegatives": 76,
+    "pod": 0,
+    "far": null,
+    "csi": 0,
+    "alertsPerStation": 0
+   },
+   "hisar": {
+    "total": 77,
+    "hits": 0,
+    "misses": 0,
+    "falseAlarms": 1,
+    "correctNegatives": 76,
+    "pod": null,
+    "far": 1,
+    "csi": 0,
+    "alertsPerStation": 1
+   },
+   "bathinda": {
+    "total": 77,
+    "hits": 1,
+    "misses": 0,
+    "falseAlarms": 0,
+    "correctNegatives": 76,
+    "pod": 1,
+    "far": 0,
+    "csi": 1,
+    "alertsPerStation": 1
+   },
+   "amritsar": {
+    "total": 77,
+    "hits": 0,
+    "misses": 0,
+    "falseAlarms": 1,
+    "correctNegatives": 76,
+    "pod": null,
+    "far": 1,
+    "csi": 0,
+    "alertsPerStation": 1
+   },
+   "jalandhar": {
+    "total": 77,
+    "hits": 0,
+    "misses": 0,
+    "falseAlarms": 0,
+    "correctNegatives": 77,
+    "pod": null,
+    "far": null,
+    "csi": null,
+    "alertsPerStation": 0
+   },
+   "fatehpur": {
+    "total": 77,
+    "hits": 2,
+    "misses": 1,
+    "falseAlarms": 0,
+    "correctNegatives": 74,
+    "pod": 0.667,
+    "far": 0,
+    "csi": 0.667,
+    "alertsPerStation": 2
+   },
+   "agra": {
+    "total": 77,
+    "hits": 0,
+    "misses": 0,
+    "falseAlarms": 0,
+    "correctNegatives": 77,
+    "pod": null,
+    "far": null,
+    "csi": null,
+    "alertsPerStation": 0
+   }
+  }
+ },
+ "anchors": [
+  {
+   "night": "2026-01-11",
+   "station": "gurugram",
+   "place": "Gurugram",
+   "reported": "0.6°C; frost on crops, grass and car windscreens (morning of 12 Jan)",
+   "source": "Hindustan Times via Yahoo News",
+   "url": "https://www.yahoo.com/news/articles/3-2c-delhi-wakes-coldest-115726743.html",
+   "pred": "HIGH",
+   "predMin": 2.6,
+   "predHour": 7,
+   "obs": "MEDIUM",
+   "obsMin": 2.2
+  },
+  {
+   "night": "2026-01-11",
+   "station": "bathinda",
+   "place": "Bathinda",
+   "reported": "0.6°C (morning of 12 Jan)",
+   "source": "Millennium Post",
+   "url": "https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA",
+   "pred": "LOW",
+   "predMin": 3.9,
+   "predHour": 7,
+   "obs": "MEDIUM",
+   "obsMin": 3.5
+  },
+  {
+   "night": "2026-01-11",
+   "station": "fatehpur",
+   "place": "Fatehpur (Sikar)",
+   "reported": "−0.4°C, below freezing (morning of 12 Jan)",
+   "source": "Millennium Post",
+   "url": "https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA",
+   "pred": "HIGH",
+   "predMin": 2,
+   "predHour": 7,
+   "obs": "HIGH",
+   "obsMin": 3
+  },
+  {
+   "night": "2026-01-11",
+   "station": "narnaul",
+   "place": "Narnaul",
+   "reported": "1.2°C; farmers advised light irrigation for mustard (morning of 12 Jan)",
+   "source": "The Tribune",
+   "url": "https://www.tribuneindia.com/news/weather-report/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0-6-degree-celsius/",
+   "pred": "MEDIUM",
+   "predMin": 3.2,
+   "predHour": 5,
+   "obs": "MEDIUM",
+   "obsMin": 3.5
+  },
+  {
+   "night": "2026-01-25",
+   "station": "gurugram",
+   "place": "Gurugram",
+   "reported": "Thick layer of ground frost (morning of 26 Jan)",
+   "source": "OneIndia",
+   "url": "https://www.oneindia.com/india/gurgaon-records-0-4-c-vehicles-coated-in-frost-delhi-ncr-may-see-light-drizzle-check-imd-weather-7978615.html",
+   "pred": "MEDIUM",
+   "predMin": 3.8,
+   "predHour": 7,
+   "obs": "MEDIUM",
+   "obsMin": 4.3
+  }
+ ]
+}

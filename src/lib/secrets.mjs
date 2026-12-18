@@ -16,3 +16,14 @@ export async function getSecrets() {
   cache = { token: byName[names[0]], webhookSecret: byName[names[1]] };
   return cache;
 }
+
+// Any single SecureString parameter (e.g. the dashboard password), cached per container.
+const single = new Map();
+export async function getParam(name) {
+  if (!single.has(name)) {
+    const { GetParameterCommand } = await import('@aws-sdk/client-ssm');
+    const out = await ssm.send(new GetParameterCommand({ Name: name, WithDecryption: true }));
+    single.set(name, out.Parameter.Value);
+  }
+  return single.get(name);
+}
