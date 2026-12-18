@@ -1,6 +1,6 @@
 {
   "name": "paala",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Field-level frost warnings for farmers, in Hindi, on AWS",
   "type": "module",

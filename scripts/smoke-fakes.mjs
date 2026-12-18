@@ -203,6 +203,7 @@ assert.equal(me.name, 'रमेश'); assert.ok(me.nightTemps.length >= 9, 'hou
 assert.equal(me.action, 'irrigated'); assert.equal(me.actionVia, 'agent');
 assert.equal((await req('GET', '/api/overview', { cookies: ['paala_session=forged'] })).statusCode, 401);
 assert.deepEqual(JSON.parse((await req('GET', '/api/backtest', { cookies: [cookie] })).body), { missing: true });
+assert.doesNotMatch(page.body, /cartocdn/, 'no keyed map tiles');
 console.log(`dashboard: ${overview.stats.fields} fields, ${overview.stats.alerted} alerted, ${overview.stats.acted} acted`);
 
 console.log('\nALL SMOKE CHECKS PASSED');

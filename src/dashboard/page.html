@@ -204,6 +204,9 @@
   .scores .fig b { font-size: 28px; }
 
   /* leaflet */
+  .leaflet-tile-pane { filter: saturate(.55) contrast(.96) brightness(1.02); }
+  [data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(190deg) brightness(.82) contrast(.92) saturate(.5); }
+  .fitall { border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; font: 500 13px var(--sans); box-shadow: 0 2px 8px -4px rgba(0,0,0,.3); }
   .leaflet-container { background: var(--bg); font: 14px/1.4 var(--sans); }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
   .leaflet-popup-content { margin: 12px 14px; min-width: 210px; }
@@ -323,7 +326,7 @@
         <div class="chartbox" id="history"></div>
         <div class="tablewrap" id="histTableWrap" hidden><table id="histTable"></table></div>
       </article>
-      <footer class="foot">Forecasts: Open-Meteo (backup: MET Norway). Map: © OpenStreetMap contributors, © CARTO. Advice: India Meteorological Department.</footer>
+      <footer class="foot">Forecasts: Open-Meteo (backup: MET Norway). Map: © OpenStreetMap contributors. Advice: India Meteorological Department.</footer>
     </section>
 
     <!-- ---------- LAST WINTER ---------- -->
@@ -336,7 +339,7 @@
       <div id="btBody" hidden>
         <div class="nights" id="btNights"></div>
         <article class="panel" style="margin-bottom:22px" id="calibPanel">
-          <header><div><h2>Calibrating against real thermometers</h2><p class="sub">What happens if every temperature threshold is raised to match how much warmer the forecast runs.</p></div></header>
+          <header><div><h2>Calibrating against real thermometers</h2><p class="sub">What happens if every temperature threshold is raised to match how much warmer the forecast runs. The highlighted row is the one Paala uses now.</p></div></header>
           <p class="finding" id="btFinding"></p>
           <div class="tablewrap"><table class="calib" id="calibTable"></table></div>
         </article>
@@ -488,7 +491,7 @@
   }
 
   // ======================= TONIGHT =======================
-  let data = null; let map = null; let layer = null; let tiles = null; let fitted = false; let filter = 'all';
+  let data = null; let map = null; let layer = null; let tiles = null; let fitPts = []; let userMoved = false; let filter = 'all';
   const markerById = new Map();
 
   function phase() {
@@ -615,21 +618,33 @@
   }
 
   // ---------- map ----------
-  function tileUrl() {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    return `https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
-  }
+  // OpenStreetMap's standard tiles (free, no key; needs the Referer our page now sends).
+  // Dark mode recolours the same tiles in the browser (see the CSS filter on the tile pane).
+  const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   function renderMap() {
     if (!window.L) { $('map').textContent = 'The map library could not load. Check the internet connection.'; return; }
     if (!map) {
       map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.5 }).setView([29.5, 77], 6);
       layer = L.layerGroup().addTo(map);
     }
-    if (tiles) tiles.remove();
-    tiles = L.tileLayer(tileUrl(), {
-      maxZoom: 12, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    }).addTo(map);
+    if (!tiles) {
+      tiles = L.tileLayer(TILE_URL, {
+        maxZoom: 12,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(map);
+      const FitAll = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: () => {
+          const b = L.DomUtil.create('button', 'fitall');
+          b.type = 'button'; b.textContent = 'Show all fields';
+          L.DomEvent.disableClickPropagation(b);
+          b.addEventListener('click', () => fitAll(true));
+          return b;
+        },
+      });
+      new FitAll().addTo(map);
+      map.on('dragstart', () => { userMoved = true; });
+    }
     layer.clearLayers(); markerById.clear();
     const pts = [];
     const order = { LOW: 0, UNKNOWN: 0, MEDIUM: 1, HIGH: 2 };
@@ -644,7 +659,17 @@
         el('div', { style: 'margin-top:6px', text: statusText(f) }));
       m.bindPopup(pop); m.addTo(layer); markerById.set(f.id, m); pts.push([f.lat, f.lon]);
     }
-    if (!fitted && pts.length) { map.invalidateSize(); map.fitBounds(pts, { padding: [36, 36], maxZoom: 8 }); fitted = $('app').hidden === false; }
+    fitPts = pts;
+    fitAll(false);
+  }
+  // Leaflet measures its box when asked; wait one frame so the box has its real size first.
+  function fitAll(force) {
+    if (!map || !fitPts.length || (userMoved && !force)) return;
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+      map.fitBounds(fitPts, { padding: [36, 36], maxZoom: 8 });
+      if (force) userMoved = false;
+    });
   }
   function focusField(id) {
     const m = markerById.get(id);
@@ -657,7 +682,7 @@
     if (f.action) return `${ACTION[f.action] ?? f.action}${f.actionVia === 'agent' ? ', told Paala by voice' : f.actionVia === 'simulated' ? ' (simulated)' : ''}`;
     if (f.alerted) return f.reminded ? 'No reply, reminded at 9 PM' : 'Alerted, no reply yet';
     if (f.medium) return 'Watch message sent';
-    if (!f.sensitive) return 'Wheat: no alerts needed';
+    if (!f.sensitive && f.risk === 'HIGH') return 'Wheat: frost does little harm, no alert';
     return f.risk === 'HIGH' ? 'Alert goes at 4:00 PM' : 'Nothing needed';
   }
   function statusPill(f) {
@@ -820,8 +845,8 @@
       $('btFinding').textContent = mean == null ? '' : `On the reported frost nights, the forecast low was ${Math.abs(mean).toFixed(1)}°C ${mean >= 0 ? 'warmer' : 'colder'} than the thermometers. Forecasts describe a grid square; frost forms in the coldest open ground inside it.`;
       $('calibTable').replaceChildren(
         el('thead', {}, el('tr', {}, ...[['Thresholds'], ['Reported frost nights alerted', 'r'], ['Alerted or watched', 'r'], ['Alerts per farmer per season', 'r'], ['Watch messages per season', 'r']].map(([t, c]) => el('th', { class: c, text: t })))),
-        el('tbody', {}, ...cal.offsets.map((o) => el('tr', { class: o.offset === 0 ? 'current' : null },
-          el('td', { text: o.offset === 0 ? 'As now (≤ 3°C clear and calm)' : `Raised by ${o.offset}°C` }),
+        el('tbody', {}, ...cal.offsets.map((o) => el('tr', { class: o.offset === (bt.activeOffset ?? 0) ? 'current' : null },
+          el('td', { text: `${o.offset === 0 ? 'Original rule (≤ 3°C clear and calm)' : `Raised by ${o.offset}°C (≤ ${3 + o.offset}°C)`}${o.offset === (bt.activeOffset ?? 0) ? ', in use' : ''}` }),
           el('td', { class: 'r', text: `${o.reportedNightsAlerted} of ${o.reportedNights}` }),
           el('td', { class: 'r', text: `${o.reportedNightsAlertedOrWatched} of ${o.reportedNights}` }),
           el('td', { class: 'r', text: String(o.alertsPerPlace) }),

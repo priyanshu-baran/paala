@@ -76,7 +76,7 @@ Requires SSM parameters `/paala/telegram-token`, `/paala/webhook-secret` and `/p
 ## Credits
 - Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); backup source [MET Norway Locationforecast](https://api.met.no) (CC BY 4.0), used only when Open-Meteo is unavailable
 - Frost advice: India Meteorological Department cold-wave advisory
-- Map: [Leaflet](https://leafletjs.com), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, © [CARTO](https://carto.com/attributions) basemaps
+- Map: [Leaflet](https://leafletjs.com), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Fonts: Tiro Devanagari Hindi (Tiro Typeworks) and Mukta (Ek Type), via Google Fonts
 - Backtest frost reports: Hindustan Times, Millennium Post, The Tribune, OneIndia (linked in `scripts/backtest.mjs`)
 - AI tools used while building: Claude (Anthropic)

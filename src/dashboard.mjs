@@ -102,7 +102,12 @@ export const handler = async (event) => {
         return json(500, { error: 'Could not load data' });
       }
     }
-    if (path === '/api/backtest') return json(200, BACKTEST);
+    if (path === '/api/backtest') {
+      // Tell the page which calibration row is live, so it can mark it "in use".
+      const active = Number(process.env.FROST_OFFSET_C ?? 0) || 0;
+      return json(200, BACKTEST.trimEnd().endsWith('}') && !BACKTEST.includes('"missing"')
+        ? `${BACKTEST.trimEnd().slice(0, -1)},"activeOffset":${active}}` : BACKTEST);
+    }
   }
 
   return json(404, { error: 'not found' });

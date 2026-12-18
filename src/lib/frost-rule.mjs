@@ -7,10 +7,15 @@
 //   LOW    : anything else (no message is sent)
 // "Clear + calm" (frost-friendly) = cloud cover <= 30% AND wind <= 8 km/h.
 
+// Calibration: forecast lows run warmer than field thermometers on frost nights (measured by
+// `npm run backtest`), so every temperature threshold can be raised by FROST_OFFSET_C degrees.
+// Set it with the FrostOffsetC deploy parameter. Tests and the backtest run without it (offset 0).
+export const OFFSET_C = Number(globalThis.process?.env?.FROST_OFFSET_C ?? 0) || 0;
+
 export const THRESHOLDS = {
-  freezeC: 1,
-  highC: 3,
-  mediumC: 5,
+  freezeC: 1 + OFFSET_C,
+  highC: 3 + OFFSET_C,
+  mediumC: 5 + OFFSET_C,
   maxCloudPct: 30,
   maxWindKmh: 8,
   dryDewPointC: 0,

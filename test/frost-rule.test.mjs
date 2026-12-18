@@ -133,3 +133,13 @@ test('MET Norway backup: UTC -> IST, m/s -> km/h, hourly steps only', async () =
   assert.equal(a.level, 'HIGH');
   assert.equal(a.coldestHour, 4);
 });
+
+test('FROST_OFFSET_C raises every threshold (checked in a child process)', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, ['-e', "import('./src/lib/frost-rule.mjs').then(m=>console.log(JSON.stringify(m.THRESHOLDS)))"], {
+    env: { ...process.env, FROST_OFFSET_C: '2' },
+  }).toString();
+  const t = JSON.parse(out);
+  assert.deepEqual([t.freezeC, t.highC, t.mediumC], [3, 5, 7]);
+  assert.equal(t.maxCloudPct, 30);
+});

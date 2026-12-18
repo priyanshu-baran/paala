@@ -9,4 +9,5 @@ capabilities = "CAPABILITY_IAM"
 resolve_s3 = true
 s3_prefix = "paala"
 confirm_changeset = false
+parameter_overrides = "FrostOffsetC=3"
 fail_on_empty_changeset = false
