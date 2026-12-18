@@ -10,6 +10,7 @@ import {
   CROPS, TEXT, tonightText, highAlertText, spokenHighAlert, alertAudioKey,
 } from './lib/messages.mjs';
 import { sendSpoken } from './lib/voice.mjs';
+import { displayName, ensureHindiName } from './lib/names.mjs';
 import { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';
 
 const lambda = new LambdaClient({});
@@ -47,6 +48,14 @@ async function onMessage(msg) {
   const chatId = String(msg.chat.id);
   const text = (msg.text ?? '').trim();
   let farmer = await getFarmer(chatId);
+
+  // /start from an already-registered farmer keeps their field and crop.
+  if (text.startsWith('/start') && farmer?.step === 'done') {
+    farmer = await ensureHindiName(farmer, putFarmer);
+    return sendText(chatId, `${TEXT.welcomeBack(displayName(farmer), farmer.place, farmer.crop)}${TEXT.help}`, {
+      reply_markup: { remove_keyboard: true },
+    });
+  }
 
   if (text.startsWith('/start') || !farmer) {
     farmer = {
@@ -118,7 +127,7 @@ async function reportTonight(farmer) {
     return sendText(farmer.chatId, tonightText(farmer, { level: 'UNKNOWN' }));
   }
   console.log(JSON.stringify({ msg: 'on_demand_check', chatId: farmer.chatId, level: a.level, minTemp: a.minTemp }));
-  if (!CROPS[farmer.crop]?.sensitive) return sendText(farmer.chatId, TEXT.registered(farmer.name, farmer.crop));
+  if (!CROPS[farmer.crop]?.sensitive) return sendText(farmer.chatId, TEXT.registered(displayName(farmer), farmer.crop));
   if (a.level === 'HIGH') {
     return sendSpoken(farmer.chatId, {
       spoken: spokenHighAlert(farmer.crop, a),
@@ -136,12 +145,13 @@ async function onButton(cq) {
 
   if (kind === 'crop' && CROPS[rest[0]]) {
     const farmer = (await getFarmer(chatId)) ?? { chatId, name: cq.from?.first_name ?? 'किसान' };
-    const updated = { ...farmer, crop: rest[0], step: farmer.lat != null ? 'done' : 'await_location' };
+    let updated = { ...farmer, crop: rest[0], step: farmer.lat != null ? 'done' : 'await_location' };
     await putFarmer(updated);
+    if (updated.step === 'done') updated = await ensureHindiName(updated, putFarmer);
     if (updated.step !== 'done') {
       return sendText(chatId, TEXT.welcome(updated.name), { reply_markup: locationKeyboard });
     }
-    await sendText(chatId, TEXT.registered(updated.name, updated.crop));
+    await sendText(chatId, TEXT.registered(displayName(updated), updated.crop));
     if (CROPS[updated.crop].sensitive) return reportTonight(updated);
     return;
   }

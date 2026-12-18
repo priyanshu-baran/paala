@@ -25,7 +25,8 @@ const BACKTEST = asset('backtest.json') ?? '{"missing":true}';
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
-  'referrer-policy': 'same-origin',
+  // Map tile servers require a Referer; this sends only the site's origin, never the path.
+  'referrer-policy': 'strict-origin-when-cross-origin',
   'cache-control': 'no-store',
 };
 const json = (statusCode, body, extra = {}) => ({

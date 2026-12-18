@@ -70,8 +70,13 @@ LambdaClient.prototype.send = async (cmd) => {
 
 // ---- scripted fake Bedrock (Converse): forecast tool -> advice tool -> answer ----
 const bedrockInputs = [];
+let nameCalls = 0;
 BedrockRuntimeClient.prototype.send = async (cmd) => {
   assert.equal(cmd.constructor.name, 'ConverseCommand');
+  if (!cmd.input.toolConfig && /Devanagari/.test(cmd.input.messages[0].content[0].text)) {
+    nameCalls += 1; // one-time Hindi name conversion
+    return { output: { message: { role: 'assistant', content: [{ text: 'रमेश' }] } }, stopReason: 'end_turn' };
+  }
   bedrockInputs.push(cmd.input);
   const toolResults = cmd.input.messages.flatMap((m) => m.content).filter((c) => c.toolResult).length;
   const usage = { inputTokens: 100, outputTokens: 20, totalTokens: 120 };
@@ -144,6 +149,9 @@ assert.ok(youSaid, 'transcript echoed back');
 const reply = sent.at(-1);
 assert.equal(reply.method, 'sendVoice'); assert.doesNotMatch(reply.caption, /thinking/);
 assert.equal(bedrockInputs.length, 3, 'agent loop: forecast tool, advice tool, answer');
+assert.equal(tables.F.get('42').nameHi, 'रमेश', 'Hindi name saved once');
+assert.equal(nameCalls, 1);
+assert.match(bedrockInputs[0].system.map((x) => x.text).join(''), /रमेश जी/);
 assert.ok(bedrockInputs[0].toolConfig.tools.map((x) => x.toolSpec.name).includes('record_field_action'));
 
 // 5. Farmer types "pani de diya" -> agent records the action (scripted model answers, tool called directly here)
@@ -160,6 +168,11 @@ const before = sent.length;
 await agent({ chatId: '42', text: 'kal?' });
 assert.match(sent.at(-1).text, /सीमा/); assert.equal(sent.length, before + 1);
 
+// 6b. /start from a registered farmer keeps the field
+await call({ message: { chat, from, text: '/start' } });
+assert.equal(tables.F.get('42').step, 'done'); assert.equal(tables.F.get('42').crop, 'potato');
+assert.match(sent.at(-1).text, /पहले से दर्ज/);
+
 // 7. Demo farmers: alert recorded for the dashboard, never messaged
 tables.F.set('demo-01', { chatId: 'demo-01', name: 'रमेश', crop: 'mustard', place: 'Hisar', lat: 29.15, lon: 75.72, step: 'done', demo: true });
 const sentBefore = sent.length;
@@ -172,7 +185,8 @@ assert.ok(!sent.slice(sentBefore).some((m) => m.chat_id === 'demo-01'), 'demo fa
 const { handler: dash } = await import('../src/dashboard.mjs');
 const req = (method, rawPath, { body, cookies } = {}) => dash({ rawPath, requestContext: { http: { method } }, body, cookies });
 const page = await req('GET', '/');
-assert.equal(page.statusCode, 200); assert.match(page.body, /Frost desk/);
+assert.equal(page.statusCode, 200); assert.match(page.body, /पाला/);
+assert.equal(page.headers['referrer-policy'], 'strict-origin-when-cross-origin');
 assert.equal((await req('GET', '/api/overview')).statusCode, 401);
 assert.equal((await req('POST', '/api/login', { body: JSON.stringify({ password: 'nope' }) })).statusCode, 401);
 const login = await req('POST', '/api/login', { body: JSON.stringify({ password: 'officer-pw' }) });
@@ -185,6 +199,7 @@ const overview = JSON.parse(ov.body);
 assert.equal(overview.stats.fields, 2); assert.equal(overview.stats.demoFields, 1);
 assert.ok(!ov.body.includes('"42"'), 'raw chat ids are not exposed');
 const me = overview.fields.find((f) => !f.demo);
+assert.equal(me.name, 'रमेश'); assert.ok(me.nightTemps.length >= 9, 'hourly night temperatures for the sparkline');
 assert.equal(me.action, 'irrigated'); assert.equal(me.actionVia, 'agent');
 assert.equal((await req('GET', '/api/overview', { cookies: ['paala_session=forged'] })).statusCode, 401);
 assert.deepEqual(JSON.parse((await req('GET', '/api/backtest', { cookies: [cookie] })).body), { missing: true });

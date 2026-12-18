@@ -24,6 +24,7 @@ Globals:
         FARMERS_TABLE: !Ref FarmersTable
         ALERTS_TABLE: !Ref AlertsTable
         AUDIO_TABLE: !Ref AudioCacheTable
+        AGENT_MODEL_ID: !Ref AgentModelId
         TOKEN_PARAM: /paala/telegram-token
         SECRET_PARAM: /paala/webhook-secret
 
@@ -87,6 +88,10 @@ Resources:
               Action: polly:SynthesizeSpeech
               Resource: '*'
         - LambdaInvokePolicy: { FunctionName: !Ref AgentFunction }
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel # one call per farmer: writing their name in Hindi script
+              Resource: '*'
 
   FrostCheckFunction:
     Type: AWS::Serverless::Function
@@ -138,7 +143,6 @@ Resources:
         MaximumRetryAttempts: 0 # never answer the same farmer message twice
       Environment:
         Variables:
-          AGENT_MODEL_ID: !Ref AgentModelId
           AGENT_DAILY_LIMIT: '30'
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref FarmersTable }

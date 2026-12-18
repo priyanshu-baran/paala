@@ -1,3 +1,5 @@
+import { displayName } from './names.mjs';
+
 // Every piece of farming advice comes from this fixed table (based on IMD's cold-wave advisory).
 // The bot only chooses which lines apply. It never writes advice of its own.
 
@@ -36,7 +38,7 @@ export function highAlertText(farmer, a) {
   const crop = CROPS[farmer.crop]?.hi ?? 'फ़सल';
   const actions = (CROP_ACTIONS[farmer.crop] ?? ['IRRIGATE']).map((k) => `✅ ${ADVICE[k]}`);
   return [
-    `⚠️ ${farmer.name} जी, आज रात आपके ${crop} के खेत में पाला पड़ने का खतरा है।`,
+    `⚠️ ${displayName(farmer)} जी, आज रात आपके ${crop} के खेत में पाला पड़ने का खतरा है।`,
     `${hourLabelHi(a.coldestHour)} के आसपास तापमान ${fmtTemp(a.minTemp)} तक गिर सकता है।`,
     '',
     ...actions,
@@ -47,14 +49,14 @@ export function highAlertText(farmer, a) {
 
 export function reminderText(farmer, a) {
   return [
-    `🔔 ${farmer.name} जी, याद दिला रहे हैं: आज रात पाले का खतरा अब भी बना हुआ है (${hourLabelHi(a.coldestHour)}, ${fmtTemp(a.minTemp)})।`,
+    `🔔 ${displayName(farmer)} जी, याद दिला रहे हैं: आज रात पाले का खतरा अब भी बना हुआ है (${hourLabelHi(a.coldestHour)}, ${fmtTemp(a.minTemp)})।`,
     `✅ ${ADVICE.COVER}`,
   ].join('\n');
 }
 
 export function mediumText(farmer, a) {
   return [
-    `🟠 ${farmer.name} जी, आज रात ठंड बढ़ेगी। ${hourLabelHi(a.coldestHour)} के आसपास तापमान ${fmtTemp(a.minTemp)} तक जा सकता है।`,
+    `🟠 ${displayName(farmer)} जी, आज रात ठंड बढ़ेगी। ${hourLabelHi(a.coldestHour)} के आसपास तापमान ${fmtTemp(a.minTemp)} तक जा सकता है।`,
     `पाले की हल्की संभावना है। ${ADVICE.WATCH}`,
   ].join('\n');
 }
@@ -71,6 +73,11 @@ export function tonightText(farmer, a) {
 }
 
 export const TEXT = {
+  welcomeBack: (name, place, cropKey) => [
+    `नमस्ते ${name} जी! 🙏 आपका ${CROPS[cropKey]?.hi ?? ''} का खेत (${place}) पहले से दर्ज है।`,
+    'जिस रात पाले का खतरा होगा, शाम 4 बजे मैं बता दूँगी।',
+    '',
+  ].join('\n'),
   welcome: (name) => [
     `नमस्ते ${name} जी! 🙏 मैं पाला हूँ।`,
     'जिस रात आपके खेत में पाला पड़ने का खतरा होगा, उस दिन शाम 4 बजे मैं आपको बता दूँगी, और यह भी कि सूरज ढलने से पहले क्या करना है।',

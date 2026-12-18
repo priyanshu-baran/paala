@@ -30,7 +30,7 @@ A password-protected page for agriculture officers (served by Lambda through Ama
 - **Last 10 nights:** alerts sent vs farmers who acted.
 - **Backtest:** last winter (Dec 2025 – Feb 2026) replayed night by night at 8 places, plus real frost reports from the news, checked against the forecast Paala would have had the day before.
 
-Real farmers appear with a shortened name and a location rounded to about 1 km. Demo farmers (for showing the dashboard) are labelled DEMO, get real forecasts for their location, and are never messaged.
+Farmer names are shown in Hindi script (converted once with Bedrock when a farmer registers), locations are rounded to about 1 km, and chat ids never leave the server. The page has light, dark and automatic themes, works on a phone, and every risk colour comes with a shape and a word. The night strip at the top shows tonight from 4 PM to 8 AM: Paala's schedule, the time now, and each at-risk field at its coldest hour. Demo farmers (for showing the dashboard) are labelled DEMO, get real forecasts for their location, and are never messaged.
 
 ## AWS architecture (always-free tier)
 
@@ -62,6 +62,7 @@ npm run backtest  # last winter replayed night by night (results in backtest/, s
 ## Demo farmers
 ```
 npm run demo:seed                 # add 24 labelled demo farmers (never messaged)
+npm run demo:seed -- --history    # replay the last 9 nights for demo farmers from real forecasts (replies simulated)
 npm run demo:seed -- --simulate   # mark some of tonight's demo alerts as answered (labelled "simulated")
 npm run demo:seed -- --remove     # remove them all
 ```
@@ -75,6 +76,7 @@ Requires SSM parameters `/paala/telegram-token`, `/paala/webhook-secret` and `/p
 ## Credits
 - Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); backup source [MET Norway Locationforecast](https://api.met.no) (CC BY 4.0), used only when Open-Meteo is unavailable
 - Frost advice: India Meteorological Department cold-wave advisory
-- Map: [Leaflet](https://leafletjs.com) and © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Map: [Leaflet](https://leafletjs.com), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, © [CARTO](https://carto.com/attributions) basemaps
+- Fonts: Tiro Devanagari Hindi (Tiro Typeworks) and Mukta (Ek Type), via Google Fonts
 - Backtest frost reports: Hindustan Times, Millennium Post, The Tribune, OneIndia (linked in `scripts/backtest.mjs`)
 - AI tools used while building: Claude (Anthropic)

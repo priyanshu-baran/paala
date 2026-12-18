@@ -5,10 +5,12 @@ import { scanFarmers, scanAlerts } from './db.mjs';
 import { assessTonight } from './forecast.mjs';
 import { nightWindow, istNow } from './frost-rule.mjs';
 import { CROPS } from './messages.mjs';
+import { displayName } from './names.mjs';
 
 export const isDemo = (chatId) => String(chatId).startsWith('demo-');
 
-// Real farmers are shown with a shortened name and a ~1 km location, never their chat id.
+// Kept for possible public views; the officer dashboard (behind a login) shows full names,
+// because officers need to know whom to call. Chat ids never leave the server.
 export function maskName(name = '') {
   const graphemes = [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(String(name).trim())].map((g) => g.segment);
   if (!graphemes.length) return 'किसान';
@@ -63,7 +65,7 @@ export function buildOverview({ farmers, alerts, live, nightDate, now = new Date
       return {
         id: demo ? f.chatId : shortId(f.chatId),
         demo,
-        name: demo ? f.name : maskName(f.name),
+        name: displayName(f),
         crop: f.crop,
         cropHi: CROPS[f.crop].hi,
         sensitive: CROPS[f.crop].sensitive,
@@ -75,6 +77,8 @@ export function buildOverview({ farmers, alerts, live, nightDate, now = new Date
         coldestHour: a?.coldestHour ?? null,
         reasons: (a?.reasons ?? []).map((r) => r.text),
         source: a?.forecastSource ?? null,
+        nightTemps: a?.nightTemps ?? [],
+        replayed: false,
         ...s,
       };
     })

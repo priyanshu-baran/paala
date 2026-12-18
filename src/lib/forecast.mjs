@@ -66,8 +66,15 @@ export async function fetchHourly(lat, lon) {
 export async function assessTonight(lat, lon, now = new Date(), offsetDays = 0) {
   const window = nightWindow(now, offsetDays);
   const { fetchedAt, source, hours } = await fetchHourly(lat, lon);
-  const assessment = assessNight(hoursInWindow(hours, window));
-  return { ...assessment, window, forecastFetchedAt: fetchedAt, forecastSource: source };
+  const inWindow = hoursInWindow(hours, window);
+  const assessment = assessNight(inWindow);
+  return {
+    ...assessment,
+    window,
+    forecastFetchedAt: fetchedAt,
+    forecastSource: source,
+    nightTemps: inWindow.map((h) => ({ hour: Number(h.time.slice(11, 13)), temp: Math.round(h.temp * 10) / 10 })),
+  };
 }
 
 // Village/town name -> coordinates, limited to India.

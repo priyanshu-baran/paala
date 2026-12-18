@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T08:38:52.613Z",
+ "generatedAt": "2026-12-18T09:18:13.122Z",
  "period": {
   "start": "2025-12-01",
   "end": "2026-02-15"
@@ -5203,6 +5203,7 @@
    "night": "2026-01-11",
    "station": "gurugram",
    "place": "Gurugram",
+   "reportedMin": 0.6,
    "reported": "0.6°C; frost on crops, grass and car windscreens (morning of 12 Jan)",
    "source": "Hindustan Times via Yahoo News",
    "url": "https://www.yahoo.com/news/articles/3-2c-delhi-wakes-coldest-115726743.html",
@@ -5216,6 +5217,7 @@
    "night": "2026-01-11",
    "station": "bathinda",
    "place": "Bathinda",
+   "reportedMin": 0.6,
    "reported": "0.6°C (morning of 12 Jan)",
    "source": "Millennium Post",
    "url": "https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA",
@@ -5229,6 +5231,7 @@
    "night": "2026-01-11",
    "station": "fatehpur",
    "place": "Fatehpur (Sikar)",
+   "reportedMin": -0.4,
    "reported": "−0.4°C, below freezing (morning of 12 Jan)",
    "source": "Millennium Post",
    "url": "https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA",
@@ -5242,6 +5245,7 @@
    "night": "2026-01-11",
    "station": "narnaul",
    "place": "Narnaul",
+   "reportedMin": 1.2,
    "reported": "1.2°C; farmers advised light irrigation for mustard (morning of 12 Jan)",
    "source": "The Tribune",
    "url": "https://www.tribuneindia.com/news/weather-report/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0-6-degree-celsius/",
@@ -5255,7 +5259,8 @@
    "night": "2026-01-25",
    "station": "gurugram",
    "place": "Gurugram",
-   "reported": "Thick layer of ground frost (morning of 26 Jan)",
+   "reportedMin": 0.4,
+   "reported": "0.4°C; thick layer of ground frost (morning of 26 Jan)",
    "source": "OneIndia",
    "url": "https://www.oneindia.com/india/gurgaon-records-0-4-c-vehicles-coated-in-frost-delhi-ncr-may-see-light-drizzle-check-imd-weather-7978615.html",
    "pred": "MEDIUM",
@@ -5264,5 +5269,89 @@
    "obs": "MEDIUM",
    "obsMin": 4.3
   }
- ]
+ ],
+ "calibration": {
+  "anchorBias": {
+   "mean": 2.6,
+   "items": [
+    {
+     "night": "2026-01-11",
+     "place": "Gurugram",
+     "forecastMin": 2.6,
+     "reportedMin": 0.6,
+     "bias": 2
+    },
+    {
+     "night": "2026-01-11",
+     "place": "Bathinda",
+     "forecastMin": 3.9,
+     "reportedMin": 0.6,
+     "bias": 3.3
+    },
+    {
+     "night": "2026-01-11",
+     "place": "Fatehpur (Sikar)",
+     "forecastMin": 2,
+     "reportedMin": -0.4,
+     "bias": 2.4
+    },
+    {
+     "night": "2026-01-11",
+     "place": "Narnaul",
+     "forecastMin": 3.2,
+     "reportedMin": 1.2,
+     "bias": 2
+    },
+    {
+     "night": "2026-01-25",
+     "place": "Gurugram",
+     "forecastMin": 3.8,
+     "reportedMin": 0.4,
+     "bias": 3.4
+    }
+   ]
+  },
+  "offsets": [
+   {
+    "offset": 0,
+    "reportedNightsAlerted": 2,
+    "reportedNightsAlertedOrWatched": 4,
+    "reportedNights": 5,
+    "alertsPerPlace": 0.8,
+    "watchPerPlace": 3.5,
+    "pod": 0.6,
+    "far": 0.5
+   },
+   {
+    "offset": 1,
+    "reportedNightsAlerted": 3,
+    "reportedNightsAlertedOrWatched": 4,
+    "reportedNights": 5,
+    "alertsPerPlace": 2,
+    "watchPerPlace": 5.4,
+    "pod": 0.6,
+    "far": 0.813
+   },
+   {
+    "offset": 2,
+    "reportedNightsAlerted": 4,
+    "reportedNightsAlertedOrWatched": 4,
+    "reportedNights": 5,
+    "alertsPerPlace": 4,
+    "watchPerPlace": 12.1,
+    "pod": 0.8,
+    "far": 0.875
+   },
+   {
+    "offset": 3,
+    "reportedNightsAlerted": 5,
+    "reportedNightsAlertedOrWatched": 5,
+    "reportedNights": 5,
+    "alertsPerPlace": 6,
+    "watchPerPlace": 19.4,
+    "pod": 0.8,
+    "far": 0.917
+   }
+  ]
+ }
 }

@@ -6,13 +6,14 @@ import { z } from 'zod';
 import { assessTonight } from './lib/forecast.mjs';
 import { nightWindow, istNow } from './lib/frost-rule.mjs';
 import {
-  getFarmer, takeAgentQuota, recordFieldAction,
+  getFarmer, putFarmer, takeAgentQuota, recordFieldAction,
 } from './lib/db.mjs';
 import {
   sendText, chatAction, downloadFile,
 } from './lib/telegram.mjs';
 import { transcribeHindi } from './lib/transcribe.mjs';
 import { sendSpoken } from './lib/voice.mjs';
+import { displayName, ensureHindiName } from './lib/names.mjs';
 import {
   CROPS, TEXT, ACTION_REPLY, adviceFor, spokenTemp, spokenHour,
 } from './lib/messages.mjs';
@@ -21,7 +22,7 @@ const MODEL_ID = process.env.AGENT_MODEL_ID ?? 'apac.amazon.nova-lite-v1:0';
 const DAILY_LIMIT = Number(process.env.AGENT_DAILY_LIMIT ?? 30);
 
 export function systemPrompt(farmer, today) {
-  const n = `${farmer.name} जी`;
+  const n = `${displayName(farmer)} जी`;
   return `You are "Paala" (पाला), a woman who helps small farmers in North India protect their crops from frost (पाला).
 Farmer: ${n}. Crop: ${CROPS[farmer.crop]?.hi}. Field: ${farmer.place}. Today (India time): ${today}.
 
@@ -136,8 +137,9 @@ export async function runAgent(farmer, question, model = makeModel(), toolOption
 }
 
 export const handler = async ({ chatId, text, voiceFileId }) => {
-  const farmer = await getFarmer(chatId);
+  let farmer = await getFarmer(chatId);
   if (!farmer || farmer.step !== 'done') return;
+  farmer = await ensureHindiName(farmer, putFarmer); // older registrations get their Hindi name here
 
   if (!(await takeAgentQuota(farmer, istNow().date, DAILY_LIMIT))) {
     return sendText(chatId, TEXT.dailyLimit);

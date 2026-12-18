@@ -11,7 +11,9 @@
 // Run: npm run backtest   ->  writes backtest/results.json (shown in the dashboard's Backtest tab)
 // Needs only internet access (no AWS). About 16 requests in total.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { toHours, hoursInWindow, assessNight } from '../src/lib/frost-rule.mjs';
+import {
+  toHours, hoursInWindow, assessNight, THRESHOLDS,
+} from '../src/lib/frost-rule.mjs';
 
 const START = '2025-12-01'; // first night
 const END = '2026-02-15'; // last night
@@ -31,28 +33,28 @@ const STATIONS = [
 // Real frost reports from winter 2025-26. `night` is the evening before the reported morning.
 const ANCHORS = [
   {
-    night: '2026-01-11', station: 'gurugram', place: 'Gurugram',
+    night: '2026-01-11', station: 'gurugram', place: 'Gurugram', reportedMin: 0.6,
     reported: '0.6°C; frost on crops, grass and car windscreens (morning of 12 Jan)',
     source: 'Hindustan Times via Yahoo News', url: 'https://www.yahoo.com/news/articles/3-2c-delhi-wakes-coldest-115726743.html',
   },
   {
-    night: '2026-01-11', station: 'bathinda', place: 'Bathinda',
+    night: '2026-01-11', station: 'bathinda', place: 'Bathinda', reportedMin: 0.6,
     reported: '0.6°C (morning of 12 Jan)',
     source: 'Millennium Post', url: 'https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA',
   },
   {
-    night: '2026-01-11', station: 'fatehpur', place: 'Fatehpur (Sikar)',
+    night: '2026-01-11', station: 'fatehpur', place: 'Fatehpur (Sikar)', reportedMin: -0.4,
     reported: '−0.4°C, below freezing (morning of 12 Jan)',
     source: 'Millennium Post', url: 'https://www.magzter.com/de/stories/newspaper/Millennium-Post-Delhi/COLD-WAVE-TIGHTENS-GRIP-ACROSS-NORTH-INDIA',
   },
   {
-    night: '2026-01-11', station: 'narnaul', place: 'Narnaul',
+    night: '2026-01-11', station: 'narnaul', place: 'Narnaul', reportedMin: 1.2,
     reported: '1.2°C; farmers advised light irrigation for mustard (morning of 12 Jan)',
     source: 'The Tribune', url: 'https://www.tribuneindia.com/news/weather-report/near-zero-temperatures-freeze-rajasthan-haryana-gurugram-sees-frost-with-low-of-0-6-degree-celsius/',
   },
   {
-    night: '2026-01-25', station: 'gurugram', place: 'Gurugram',
-    reported: 'Thick layer of ground frost (morning of 26 Jan)',
+    night: '2026-01-25', station: 'gurugram', place: 'Gurugram', reportedMin: 0.4,
+    reported: '0.4°C; thick layer of ground frost (morning of 26 Jan)',
     source: 'OneIndia', url: 'https://www.oneindia.com/india/gurgaon-records-0-4-c-vehicles-coated-in-frost-delhi-ncr-may-see-light-drizzle-check-imd-weather-7978615.html',
   },
 ];
@@ -125,13 +127,44 @@ export function scoreCells(cellsByStation) {
   };
 }
 
+// Forecast grid temperatures run warmer than a thermometer in an open field on clear, calm nights.
+// Calibration: shift all temperature thresholds up by `offset` °C and see what that catches and costs.
+export function calibrate(fcByStation, cells, anchors, offsets = [0, 1, 2, 3]) {
+  const stations = Object.keys(fcByStation);
+  return offsets.map((offset) => {
+    const t = { ...THRESHOLDS, freezeC: THRESHOLDS.freezeC + offset, highC: THRESHOLDS.highC + offset, mediumC: THRESHOLDS.mediumC + offset };
+    const shifted = {};
+    for (const id of stations) {
+      shifted[id] = cells[id].map((c) => {
+        const w = { start: `${c.night}T22:00`, end: `${addDays(c.night, 1)}T08:00` };
+        return { ...c, pred: assessNight(hoursInWindow(fcByStation[id], w), t).level };
+      });
+    }
+    const all = Object.values(shifted).flat();
+    const highN = all.filter((c) => c.pred === 'HIGH').length;
+    const watchN = all.filter((c) => c.pred === 'MEDIUM').length;
+    const anchorPreds = anchors.map((a) => shifted[a.station].find((c) => c.night === a.night)?.pred);
+    return {
+      offset,
+      reportedNightsAlerted: anchorPreds.filter((p) => p === 'HIGH').length,
+      reportedNightsAlertedOrWatched: anchorPreds.filter((p) => p === 'HIGH' || p === 'MEDIUM').length,
+      reportedNights: anchors.length,
+      alertsPerPlace: Math.round((highN / stations.length) * 10) / 10,
+      watchPerPlace: Math.round((watchN / stations.length) * 10) / 10,
+      ...(({ pod, far }) => ({ pod, far }))(scoreCells(shifted)),
+    };
+  });
+}
+
 async function main() {
   const cells = {};
+  const fcByStation = {};
   const methods = new Set();
   for (const s of STATIONS) {
     console.log(`${s.name}…`);
     const [fc, obs] = [await forecastHours(s), await observedHours(s)];
     methods.add(fc.method);
+    fcByStation[s.id] = fc.hours;
     cells[s.id] = nights.map((night) => {
       const w = { start: `${night}T22:00`, end: `${addDays(night, 1)}T08:00` };
       const p = assessNight(hoursInWindow(fc.hours, w));
@@ -152,6 +185,11 @@ async function main() {
     return { ...a, pred: c?.pred ?? 'UNKNOWN', predMin: c?.predMin ?? null, predHour: c?.predHour ?? null, obs: c?.obs, obsMin: c?.obsMin };
   });
 
+  const biasItems = anchors.filter((a) => a.predMin != null && a.reportedMin != null)
+    .map((a) => ({ night: a.night, place: a.place, forecastMin: a.predMin, reportedMin: a.reportedMin, bias: Math.round((a.predMin - a.reportedMin) * 10) / 10 }));
+  const meanBias = biasItems.length ? Math.round((biasItems.reduce((n, b) => n + b.bias, 0) / biasItems.length) * 10) / 10 : null;
+  const calibration = { anchorBias: { mean: meanBias, items: biasItems }, offsets: calibrate(fcByStation, cells, ANCHORS) };
+
   const usedPrevious = methods.has('previous_day1') && methods.size === 1;
   const result = {
     generatedAt: new Date().toISOString(),
@@ -171,6 +209,7 @@ async function main() {
     cells,
     metrics: { overall, byStation },
     anchors,
+    calibration,
   };
 
   await mkdir('backtest', { recursive: true });
@@ -185,6 +224,12 @@ async function main() {
   console.log('\nReported frost nights:');
   for (const a of anchors) {
     console.log(`  ${a.night}  ${a.place.padEnd(18)} Paala: ${String(a.pred).padEnd(7)} (forecast low ${a.predMin ?? '—'}°C)   reality per reanalysis: ${a.obs} (${a.obsMin ?? '—'}°C)`);
+  }
+  console.log(`\nOn the reported frost nights, the forecast low was ${Math.abs(meanBias)}°C ${meanBias >= 0 ? 'warmer' : 'colder'} than the thermometers, on average.`);
+  console.log('Calibration (shift every temperature threshold up by N °C):');
+  console.log('  shift  reported nights alerted  alerted+watch  alerts/place/season  watch/place/season');
+  for (const c of calibration.offsets) {
+    console.log(`  +${c.offset}°C  ${String(`${c.reportedNightsAlerted}/${c.reportedNights}`).padEnd(23)} ${String(`${c.reportedNightsAlertedOrWatched}/${c.reportedNights}`).padEnd(14)} ${String(c.alertsPerPlace).padEnd(20)} ${c.watchPerPlace}`);
   }
   console.log('\nSaved backtest/results.json. Run `npm run deploy` to show it in the dashboard.');
 }
